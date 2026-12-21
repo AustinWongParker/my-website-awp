@@ -2,7 +2,7 @@
 
 My portfolio: [www.austinwongparker.com](https://www.austinwongparker.com)
 
-It's a small Python and Flask app that gets built into plain HTML and CSS, so pages load fast and hosting on GitHub Pages is free. There is no JavaScript, tracking, or outside font.
+It's a small Python and Flask app that gets built into plain HTML and CSS, so pages load fast and hosting on GitHub Pages is free. There is no JavaScript or tracking, and the font ([Figtree](https://github.com/erikdkennedy/figtree)) is served from the site itself.
 
 ## Run it
 

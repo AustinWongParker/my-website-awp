@@ -4,15 +4,15 @@
       "title": "Software Engineer III",
       "company": "JPMorgan Chase & Co.",
       "place": "Houston, TX",
-      "dates": "June 2024 – Present",
-      "summary": "I keep trading and risk systems accurate, available, and quick to recover.",
+      "dates": "June 2024 – Dec 2026",
+      "summary": "I kept trading and risk systems accurate, available, and quick to recover.",
       "points": [
-        "Own 300+ production batch jobs that support high-frequency trading, and cut recovery time for failed jobs from over 2 hours to 20 minutes.",
-        "Built duplicate detection that blocks 30–70 invalid trades a month, saving about 40 hours of manual cleanup.",
+        "Owned 300+ production batch jobs that supported high-frequency trading, and cut recovery time for failed jobs from over 2 hours to 20 minutes.",
+        "Built duplicate detection that blocked 30–70 invalid trades a month, saving about 40 hours of manual cleanup.",
         "Added Python data validation to a risk management platform, bringing mismatched trade attributes down to zero.",
         "Automated deployments to 150+ Linux servers with Jenkins and Ansible, saving about 2 hours per release.",
-        "Automated a Python stress test that checks capacity at peak volume for audit and compliance sign-off.",
-        "Serve as primary on-call in the team rotation, tracing production incidents with Splunk, Grafana, and Linux logs.",
+        "Automated a Python stress test that checked capacity at peak volume for audit and compliance sign-off.",
+        "Served as primary on-call in the team rotation, tracing production incidents with Splunk, Grafana, and Linux logs.",
         "Mentored four engineers on code reviews, system design, and AI-assisted development."
       ]
     },
@@ -30,6 +30,14 @@
       ]
     },
     {
+      "title": "Software Engineer",
+      "company": "RedShelf",
+      "place": "Chicago, IL",
+      "dates": "Feb 2022 – July 2022",
+      "summary": "I worked across the full stack, with Python and Django behind the scenes and Ember.js in the browser.",
+      "points": []
+    },
+    {
       "title": "Software Developer I",
       "company": "Travelers Insurance",
       "place": "Saint Paul, MN",
@@ -39,22 +47,67 @@
         "Built a link-and-launch feature in Node.js and Java, and demoed it to 150+ internal users.",
         "Wrote a Python tool that reads insurance premium documents, saving about 8 minutes per document."
       ]
+    },
+    {
+      "title": "Engineering internships",
+      "company": "HelpSystems, Honeywell, and Comtrol",
+      "place": "Minneapolis–St. Paul, MN",
+      "dates": "Jan 2018 – Apr 2020",
+      "summary": "I interned at three companies while at university.",
+      "points": [
+        "HelpSystems: Java and C++ development on Intermapper, a network monitoring product.",
+        "Honeywell: parsed IoT sensor data with Node.js and Python.",
+        "Comtrol: automated web page tests and sensor compatibility reports with C#, Python, and Selenium."
+      ]
     }
   ],
   "skills": [
-    {"area": "Languages", "items": "Python, SQL, Bash, Java, JavaScript, TypeScript"},
-    {"area": "Frameworks", "items": "Django, Flask, FastAPI, React, Node.js"},
-    {"area": "Cloud and DevOps", "items": "AWS (EC2, IAM, CloudWatch), Docker, Jenkins, Ansible, Linux, Splunk, Grafana"},
-    {"area": "AI", "items": "Claude, Copilot, Model Context Protocol (MCP), agentic workflows"},
-    {"area": "Testing and tools", "items": "PyTest, unittest, Git, GitHub, GitLab"}
+    {
+      "area": "Languages",
+      "items": "Python, SQL, Bash, Java, JavaScript, TypeScript"
+    },
+    {
+      "area": "Frameworks",
+      "items": "Django, Flask, FastAPI, React, Node.js"
+    },
+    {
+      "area": "Cloud and DevOps",
+      "items": "AWS (EC2, IAM, CloudWatch), Docker, Jenkins, Ansible, Linux, Splunk, Grafana"
+    },
+    {
+      "area": "AI",
+      "items": "Claude, Copilot, Model Context Protocol (MCP), agentic workflows"
+    },
+    {
+      "area": "Testing and tools",
+      "items": "PyTest, unittest, Git, GitHub, GitLab"
+    }
   ],
   "volunteering": [
-    {"when": "2026", "what": "Volunteer, JPMorgan Chase GoodWorks Kids Meals"},
-    {"when": "2024", "what": "Mentor, All Star Code with JPMorgan Chase"},
-    {"when": "2023", "what": "Mentor, P33 StrongStart at Illinois Tech with JPMorgan Chase"},
-    {"when": "2022", "what": "Mentor, CodeDay: guided six students through contributions to open-source projects"},
-    {"when": "2021 – 2024", "what": "Volunteer, PAWS Chicago animal shelter"},
-    {"when": "2018", "what": "Computer tutor, Hennepin County Health and Human Services"}
+    {
+      "when": "2026",
+      "what": "Volunteer, JPMorgan Chase GoodWorks Kids Meals"
+    },
+    {
+      "when": "2024",
+      "what": "Mentor, All Star Code with JPMorgan Chase"
+    },
+    {
+      "when": "2023",
+      "what": "Mentor, P33 StrongStart at Illinois Tech with JPMorgan Chase"
+    },
+    {
+      "when": "2022",
+      "what": "Mentor, CodeDay: guided six students through contributions to open-source projects"
+    },
+    {
+      "when": "2021 – 2024",
+      "what": "Volunteer, PAWS Chicago animal shelter"
+    },
+    {
+      "when": "2018",
+      "what": "Computer tutor, Hennepin County Health and Human Services"
+    }
   ],
   "education": {
     "school": "University of Minnesota, Twin Cities",
