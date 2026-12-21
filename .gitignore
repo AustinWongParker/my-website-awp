@@ -26,3 +26,7 @@ _site/
 # Claude Code
 .claude/worktrees/
 .claude/settings.local.json
+
+# Editor files
+.vs/
+.idea/

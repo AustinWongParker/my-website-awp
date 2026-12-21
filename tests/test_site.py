@@ -64,6 +64,12 @@ class SiteTest(unittest.TestCase):
             if page not in ("index.html", "404.html", "education.html"):
                 self.assertIn(f"source: /{page[:-5]}\n", config, f"{page} has no address on Render")
 
+    def test_pages_fit_the_content_security_policy(self):
+        # render.yaml allows only the site's own files: no scripts, inline styles or outside requests
+        for name, html in self.pages.items():
+            self.assertNotRegex(html, r"<script|style=|<style|on[a-z]+=", name)
+            self.assertNotRegex(html, r'(?:src|href)="//|<link[^>]+href="https?:', name)
+
     def test_banner_shows_when_run_locally(self):
         app.config["LOCAL_BANNER"] = "UAT: test environment"
         self.addCleanup(app.config.update, LOCAL_BANNER=None)
