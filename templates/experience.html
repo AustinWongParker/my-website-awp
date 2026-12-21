@@ -4,7 +4,7 @@
 <h1>Experience</h1>
 {% for job in jobs %}
 <article class="row">
-  <p class="when">{{ job.dates }}<br>{{ job.place }}</p>
+  <p class="when">{{ job.start | month }} – {{ job.end | month }}<br>{{ job.place }}</p>
   <div>
     <h2>{{ job.title }}</h2>
     <p class="company">{{ job.company }}</p>

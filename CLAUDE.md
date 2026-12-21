@@ -12,6 +12,8 @@ Austin Wong-Parker's portfolio for hiring managers: a small Flask app that `buil
 - Start: `start.bat` (production, port 5000) or `uat.bat` (UAT, port 5001). Set `PORT` to change it. The first run installs Flask into `.venv`.
 - Build: `.venv/Scripts/python build.py` writes the public site to `_site/`.
 - Test: `.venv/Scripts/python -m unittest discover tests` (no network needed)
+- LinkedIn: `.venv/Scripts/python scripts/linkedin_sync.py <export .zip>` shows how Experience differs from the
+  user's LinkedIn data export; `--apply` updates `content/experience.json`. Never commit the export.
 - Projects use original icons. Don't add Blizzard, Discord or employer logos.
 - The site has no JavaScript or outside requests. Keep it that way unless the user asks.
 

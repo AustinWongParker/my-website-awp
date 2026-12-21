@@ -8,6 +8,19 @@ It's a small Python and Flask app that gets built into plain HTML and CSS, so pa
 
 On Windows, run `start.bat` and open http://localhost:5000. It needs Python 3.12 or newer and installs Flask by itself the first time.
 
+## Keeping Experience in step with LinkedIn
+
+1. On LinkedIn: Settings > Data privacy > Get a copy of your data, tick Positions, and request it. LinkedIn emails a link.
+2. Save the .zip somewhere outside this folder, then run:
+
+   ```
+   .venv\Scripts\python scripts\linkedin_sync.py C:\path\to\Basic_LinkedInDataExport.zip
+   ```
+
+   It lists what differs: changed dates or places, and jobs LinkedIn has that the site doesn't.
+3. Run it again with `--apply` to update `content/experience.json`. Your summaries, stack lines and bullet points
+   stay as they are. A new job gets LinkedIn's description as a starting summary for you to fill in.
+
 ## How it's laid out
 
 | Path | What's in it |

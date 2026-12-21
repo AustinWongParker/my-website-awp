@@ -1,10 +1,14 @@
 {
+  "linkedin_skip": [
+    "ACR Homes"
+  ],
   "jobs": [
     {
       "title": "Software Engineer III",
       "company": "JPMorgan Chase & Co.",
       "place": "Houston, TX",
-      "dates": "June 2024 – Dec 2026",
+      "start": "2024-06",
+      "end": "2026-12",
       "summary": "Python developer on Athena, the firm's trading and risk platform, for Equity Derivatives and Electronic Market Making.",
       "stack": "Python, Linux, crontab and an internal job scheduler, Jenkins, Ansible, Splunk, Grafana",
       "points": [
@@ -21,7 +25,8 @@
       "title": "Software Engineer II",
       "company": "JPMorgan Chase & Co.",
       "place": "Chicago, IL",
-      "dates": "Sept 2022 – June 2024",
+      "start": "2022-09",
+      "end": "2024-06",
       "summary": "Python developer on Athena for CreditTech, focused on infrastructure automation and security compliance.",
       "stack": "Python, AWS (IAM, EC2, CloudWatch), Linux, SSH, TLS certificates, single sign-on (SSO)",
       "points": [
@@ -35,7 +40,8 @@
       "title": "Software Engineer",
       "company": "RedShelf",
       "place": "Chicago, IL",
-      "dates": "Feb 2022 – July 2022",
+      "start": "2022-02",
+      "end": "2022-07",
       "summary": "Full-stack engineer on RedShelf's digital textbook platform: Python and Django on the backend, Ember.js on the frontend.",
       "stack": "Python, Django, Ember.js, JavaScript",
       "points": []
@@ -44,7 +50,8 @@
       "title": "Software Developer I",
       "company": "Travelers Insurance",
       "place": "Saint Paul, MN",
-      "dates": "June 2020 – Jan 2022",
+      "start": "2020-06",
+      "end": "2022-01",
       "summary": "Associate developer building internal services and tools for insurance teams.",
       "stack": "Node.js, Java, C#, MongoDB, REST APIs, Postman, JMeter, Kibana, Grafana, Rally",
       "points": [
@@ -56,7 +63,13 @@
       "title": "Engineering internships",
       "company": "HelpSystems, Honeywell, and Comtrol",
       "place": "Minneapolis–St. Paul, MN",
-      "dates": "Jan 2018 – Apr 2020",
+      "start": "2018-01",
+      "end": "2020-04",
+      "covers": [
+        "HelpSystems",
+        "Honeywell",
+        "Comtrol"
+      ],
       "summary": "Three internships across network monitoring, IoT, and industrial networking while at university.",
       "stack": "Java, C++, C#, Python, Node.js, Selenium, SNMP, Modbus, EtherNet/IP",
       "points": [

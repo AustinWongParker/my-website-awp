@@ -55,9 +55,9 @@ p { margin: .6rem 0; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--bg); }
 
-/* Black navbar and footer in both modes, with light text */
-header, footer { background: #0d0f0e; }
-header { border-bottom: 1px solid #000; }
+/* Charcoal navbar and footer in both modes, with light text */
+header, footer { background: #1c1f1e; }
+header { border-bottom: 1px solid #2b302e; }
 header a, footer a { color: #b5c69c; }
 header .brand { color: #f1f4f6; }
 nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; padding-block: 1.1rem; }
@@ -67,7 +67,7 @@ nav a:hover, nav [aria-current] { text-decoration: underline; }
 .brand { font-weight: 700; color: var(--heading); }
 
 main { flex: 1; width: 100%; padding-block: 4rem; } /* fills the window, so the footer sits at the bottom */
-footer { border-top: 1px solid #000; color: #c7d0d9; font-size: .9375rem; }
+footer { border-top: 1px solid #2b302e; color: #c7d0d9; font-size: .9375rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding-block: 1.75rem; }
 footer a { margin-left: 1rem; }
 

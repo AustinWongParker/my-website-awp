@@ -30,3 +30,7 @@ _site/
 # Editor files
 .vs/
 .idea/
+
+# LinkedIn data exports hold private data: keep them out of the repo
+*LinkedInDataExport*
+Positions.csv

@@ -20,6 +20,18 @@ def load(name):
     return json.loads((ROOT / "content" / f"{name}.json").read_text(encoding="utf-8"))
 
 
+@app.template_filter("month")
+def month(value):
+    """'2024-06' becomes 'Jun 2024', and an empty end date becomes 'Present'."""
+    if not value:
+        return "Present"
+    year, number = value.split("-")
+    return f"{MONTHS[int(number) - 1]} {year}"
+
+
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
 @app.context_processor
 def shared():
     return {"banner": app.config["LOCAL_BANNER"], "site": load("site")}
