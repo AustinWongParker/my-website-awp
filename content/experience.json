@@ -5,15 +5,16 @@
       "company": "JPMorgan Chase & Co.",
       "place": "Houston, TX",
       "dates": "June 2024 – Dec 2026",
-      "summary": "I kept trading and risk systems accurate, available, and quick to recover.",
+      "summary": "Python developer on Athena, the firm's trading and risk platform, for Equity Derivatives and Electronic Market Making.",
+      "stack": "Python, Linux, crontab and an internal job scheduler, Jenkins, Ansible, Splunk, Grafana",
       "points": [
-        "Owned 300+ production batch jobs that supported high-frequency trading, and cut recovery time for failed jobs from over 2 hours to 20 minutes.",
-        "Built duplicate detection that blocked 30–70 invalid trades a month, saving about 40 hours of manual cleanup.",
-        "Added Python data validation to a risk management platform, bringing mismatched trade attributes down to zero.",
-        "Automated deployments to 150+ Linux servers with Jenkins and Ansible, saving about 2 hours per release.",
-        "Automated a Python stress test that checked capacity at peak volume for audit and compliance sign-off.",
-        "Served as primary on-call in the team rotation, tracing production incidents with Splunk, Grafana, and Linux logs.",
-        "Mentored four engineers on code reviews, system design, and AI-assisted development."
+        "Owned 300+ production batch jobs (crontab and an internal scheduler) feeding high-frequency trading; cut recovery time for failed jobs from 2+ hours to 20 minutes.",
+        "Built duplicate-trade detection that blocks 30–70 invalid trades a month, removing ~40 hours of manual cleanup monthly.",
+        "Added Python data-validation checks to the risk management platform that catch mismatched trade attributes, bringing incompatibilities to zero by Q4 2024.",
+        "Built Jenkins CI/CD pipelines with Ansible to deploy across 150+ Linux servers, saving ~2 hours per release and reducing failed deploys.",
+        "Automated a Python stress test that injects simulated transactions to verify capacity at peak volume, used for audit and compliance sign-off.",
+        "Primary on-call in the team rotation: resolved dozens of escalated production incidents by tracing CPU and memory spikes through Splunk, Grafana, and Linux logs.",
+        "Mentored four engineers on code review, system design, and AI-assisted development."
       ]
     },
     {
@@ -21,12 +22,13 @@
       "company": "JPMorgan Chase & Co.",
       "place": "Chicago, IL",
       "dates": "Sept 2022 – June 2024",
-      "summary": "I automated large security and infrastructure changes.",
+      "summary": "Python developer on Athena for CreditTech, focused on infrastructure automation and security compliance.",
+      "stack": "Python, AWS (IAM, EC2, CloudWatch), Linux, SSH, TLS certificates, single sign-on (SSO)",
       "points": [
-        "Built a self-service Python tool, offered to 14 teams, that moved 3,000+ scheduled jobs to single sign-on ahead of the deadline.",
-        "Planned and ran the move of 1,300+ jobs between data centers with no data loss and no downtime.",
-        "Automated credential rotation for 42+ production AWS accounts, preventing outages of up to 4 hours.",
-        "Built alerts that warn of expiring certificates 2 weeks ahead, and rotated keys and certificates on 200+ servers."
+        "Built a self-service Python migration tool, adopted by 14 teams, that moved 3,000+ scheduled jobs to single sign-on (SSO), reaching 100% compliance ahead of the quarter-end deadline.",
+        "Planned and executed the migration of 1,300+ jobs between data centers with Python tooling, with zero data loss and no downtime.",
+        "Automated bi-monthly credential rotation for 42+ production AWS accounts, preventing credential-expiry outages of up to 4 hours.",
+        "Built certificate-expiry alerting with a 2-week lead time, and rotated ciphers, SSH keys, and TLS certificates across 200+ servers."
       ]
     },
     {
@@ -34,7 +36,8 @@
       "company": "RedShelf",
       "place": "Chicago, IL",
       "dates": "Feb 2022 – July 2022",
-      "summary": "I worked across the full stack, with Python and Django behind the scenes and Ember.js in the browser.",
+      "summary": "Full-stack engineer on RedShelf's digital textbook platform: Python and Django on the backend, Ember.js on the frontend.",
+      "stack": "Python, Django, Ember.js, JavaScript",
       "points": []
     },
     {
@@ -42,10 +45,11 @@
       "company": "Travelers Insurance",
       "place": "Saint Paul, MN",
       "dates": "June 2020 – Jan 2022",
-      "summary": "I built internal tools for insurance teams.",
+      "summary": "Associate developer building internal services and tools for insurance teams.",
+      "stack": "Node.js, Java, C#, MongoDB, REST APIs, Postman, JMeter, Kibana, Grafana, Rally",
       "points": [
-        "Built a link-and-launch feature in Node.js and Java, and demoed it to 150+ internal users.",
-        "Wrote a Python tool that reads insurance premium documents, saving about 8 minutes per document."
+        "Built a link-and-launch feature across Node.js and Java services; demoed it to 150+ internal users and drove adoption across teams.",
+        "Wrote a Python parser for insurance premium documents, saving users about 8 minutes per document."
       ]
     },
     {
@@ -53,34 +57,47 @@
       "company": "HelpSystems, Honeywell, and Comtrol",
       "place": "Minneapolis–St. Paul, MN",
       "dates": "Jan 2018 – Apr 2020",
-      "summary": "I interned at three companies while at university.",
+      "summary": "Three internships across network monitoring, IoT, and industrial networking while at university.",
+      "stack": "Java, C++, C#, Python, Node.js, Selenium, SNMP, Modbus, EtherNet/IP",
       "points": [
-        "HelpSystems: Java and C++ development on Intermapper, a network monitoring product.",
-        "Honeywell: parsed IoT sensor data with Node.js and Python.",
-        "Comtrol: automated web page tests and sensor compatibility reports with C#, Python, and Selenium."
+        "HelpSystems: Java and C++ development on Intermapper, an SNMP network monitoring product, in an Agile/Scrum team using JIRA.",
+        "Honeywell: Node.js and Python on the LoRa network server for Smart Edge IoT devices, parsing sensor data.",
+        "Comtrol: C# and Selenium test automation for web interfaces, a Python script that generates sensor compatibility reports, and protocol testing of EtherNet/IP and Modbus industrial gateways."
       ]
     }
   ],
   "skills": [
     {
       "area": "Languages",
-      "items": "Python, SQL, Bash, Java, JavaScript, TypeScript"
+      "items": "Python, SQL, Bash, Java, JavaScript, TypeScript, C#, C++"
     },
     {
-      "area": "Frameworks",
-      "items": "Django, Flask, FastAPI, React, Node.js"
+      "area": "Backend and frontend",
+      "items": "Django, Flask, FastAPI, Node.js, React, Ember.js, REST APIs"
+    },
+    {
+      "area": "Data",
+      "items": "SQL databases, MongoDB"
     },
     {
       "area": "Cloud and DevOps",
-      "items": "AWS (EC2, IAM, CloudWatch), Docker, Jenkins, Ansible, Linux, Splunk, Grafana"
+      "items": "AWS (EC2, IAM, CloudWatch), Docker, Jenkins, Ansible, CI/CD, Linux, crontab"
+    },
+    {
+      "area": "Observability",
+      "items": "Splunk, Grafana, Kibana"
+    },
+    {
+      "area": "Testing",
+      "items": "pytest, unittest, Mock, Selenium, Postman, JMeter"
     },
     {
       "area": "AI",
       "items": "Claude, Copilot, Model Context Protocol (MCP), agentic workflows"
     },
     {
-      "area": "Testing and tools",
-      "items": "PyTest, unittest, Git, GitHub, GitLab"
+      "area": "Tools",
+      "items": "Git, GitHub, GitLab, JIRA, Rally"
     }
   ],
   "volunteering": [
