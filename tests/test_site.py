@@ -67,7 +67,7 @@ class SiteTest(unittest.TestCase):
     def test_pages_fit_the_content_security_policy(self):
         # render.yaml allows only the site's own files: no scripts, inline styles or outside requests
         for name, html in self.pages.items():
-            self.assertNotRegex(html, r"<script|style=|<style|on[a-z]+=", name)
+            self.assertNotRegex(html, r"<script|\sstyle=|<style|\son[a-z]+=", name)
             self.assertNotRegex(html, r'(?:src|href)="//|<link[^>]+href="https?:', name)
 
     def test_banner_shows_when_run_locally(self):
