@@ -72,6 +72,20 @@ footer a { margin-left: 1rem; }
 .button { padding: .45rem 1.15rem; border-radius: 8px; background: var(--button); color: var(--on-button); font-size: .9375rem; font-weight: 600; text-decoration: none; }
 .button:hover { text-decoration: underline; }
 
+/* A faint band of Python code behind the top of the home page, fading out before the text */
+body { overflow-x: clip; }
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -4rem calc(50% - 50vw) -3rem;
+  z-index: -1;
+  background: url("img/code-light.svg") left top / auto repeat-x;
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .hero::before { background-image: url("img/code-dark.svg"); }
+}
 .hero { display: grid; grid-template-columns: 180px 1fr; gap: 4rem; align-items: center; margin-bottom: 2.5rem; }
 .photo { display: block; border-radius: 50%; box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--line); }
 .lead { font-size: 1.2rem; }
