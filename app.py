@@ -62,6 +62,7 @@ def experience():
 
 COOPER_BORN = date(2019, 12, 1)
 PHOTOS = (".jpg", ".jpeg", ".png", ".webp")
+MAX_PHOTOS = 300  # the most photos Cooper's page shows
 
 
 def age(born, today):
@@ -73,7 +74,7 @@ def age(born, today):
 def cooper():
     """Cooper's page. His age is worked out when the page is built, and every photo in static/img/cooper is shown."""
     folder = ROOT / "static" / "img" / "cooper"
-    photos = sorted(p.name for p in folder.iterdir() if p.suffix.lower() in PHOTOS)
+    photos = sorted(p.name for p in folder.iterdir() if p.suffix.lower() in PHOTOS)[:MAX_PHOTOS]
     return render_template("cooper.html", age=age(COOPER_BORN, date.today()), photos=photos)
 
 
