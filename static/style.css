@@ -69,7 +69,8 @@ nav a:hover, nav [aria-current] { text-decoration: underline; }
 main { flex: 1; width: 100%; padding-block: 4rem; } /* fills the window, so the footer sits at the bottom */
 footer { border-top: 1px solid #2b302e; color: #c7d0d9; font-size: .9375rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding-block: 1.75rem; }
-footer a { margin-left: 1rem; }
+footer a { margin-left: 1rem; text-decoration: none; transition: color .25s, text-shadow .25s; }
+footer a:hover, footer a:focus-visible { color: #ffd25e; text-shadow: 0 0 8px #ffb300aa; }
 
 .buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; }
 .button { padding: .45rem 1.15rem; border-radius: 8px; background: var(--button); color: var(--on-button); font-size: .9375rem; font-weight: 600; text-decoration: none; }
