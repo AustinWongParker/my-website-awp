@@ -73,7 +73,16 @@ footer a { margin-left: 1rem; }
 
 .buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; }
 .button { padding: .45rem 1.15rem; border-radius: 8px; background: var(--button); color: var(--on-button); font-size: .9375rem; font-weight: 600; text-decoration: none; }
-.button:hover { text-decoration: underline; }
+/* On hover the button glows gold, like opening a treasure chest, instead of underlining */
+.button { transition: box-shadow .25s ease-out, transform .25s ease-out, background-color .25s; }
+.button span { display: inline-block; transition: filter .25s ease-out, transform .25s ease-out; }
+.button:hover, .button:focus-visible {
+  background-color: color-mix(in srgb, var(--button) 82%, #ffd25e);
+  box-shadow: 0 0 0 1px #ffd25e, 0 0 12px 2px #ffc93c99, 0 0 28px 6px #ffb3004d;
+  transform: translateY(-2px);
+}
+.button:hover span, .button:focus-visible span { filter: drop-shadow(0 0 4px #ffd25e) drop-shadow(0 0 8px #ffb300); transform: scale(1.15); }
+@media (prefers-reduced-motion: reduce) { .button, .button span { transition: none; } .button:hover, .button:hover span { transform: none; } }
 
 /* Python code across the whole home page background (body class "home") */
 .home { background: var(--bg) url("img/code-light.svg") left top / auto no-repeat; }
