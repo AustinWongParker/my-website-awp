@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "website",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "start.bat"],
+      "port": 5000,
+      "autoPort": true
+    }
+  ]
+}

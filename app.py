@@ -1,6 +1,8 @@
 # Austin Wong-Parker
 # Flask Website main program
 
+import os
+
 from flask import Flask, render_template, redirect, url_for
 
 app = Flask(__name__) # app is an instance of the flask class.
@@ -47,5 +49,4 @@ def page_not_found:
 '''
 
 if __name__ == "__main__":
-    app.run()
-    #app.run(debug=True) # uncomment for debugging
+    app.run(port=int(os.environ.get("PORT", 5000)))

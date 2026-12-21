@@ -19,3 +19,10 @@ build/
 
 # Static site output from build.py (GitHub Actions rebuilds it on every push)
 _site/
+
+# Private settings, never committed
+.env
+
+# Claude Code
+.claude/worktrees/
+.claude/settings.local.json
