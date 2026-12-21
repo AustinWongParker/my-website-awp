@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
+<body{% block body_class %}{% endblock %}>
 {% if banner %}<p class="banner">{{ banner }}</p>{% endif %}
 <a class="skip" href="#main">Skip to content</a>
 <header>
