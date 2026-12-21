@@ -1,0 +1,62 @@
+{
+  "jobs": [
+    {
+      "title": "Software Engineer III",
+      "company": "JPMorgan Chase & Co.",
+      "place": "Houston, TX",
+      "dates": "June 2024 – Present",
+      "summary": "I keep trading and risk systems accurate, available, and quick to recover.",
+      "points": [
+        "Own 300+ production batch jobs that support high-frequency trading, and cut recovery time for failed jobs from over 2 hours to 20 minutes.",
+        "Built duplicate detection that blocks 30–70 invalid trades a month, saving about 40 hours of manual cleanup.",
+        "Added Python data validation to a risk management platform, bringing mismatched trade attributes down to zero.",
+        "Automated deployments to 150+ Linux servers with Jenkins and Ansible, saving about 2 hours per release.",
+        "Automated a Python stress test that checks capacity at peak volume for audit and compliance sign-off.",
+        "Serve as primary on-call in the team rotation, tracing production incidents with Splunk, Grafana, and Linux logs.",
+        "Mentored four engineers on code reviews, system design, and AI-assisted development."
+      ]
+    },
+    {
+      "title": "Software Engineer II",
+      "company": "JPMorgan Chase & Co.",
+      "place": "Chicago, IL",
+      "dates": "Sept 2022 – June 2024",
+      "summary": "I automated large security and infrastructure changes.",
+      "points": [
+        "Built a self-service Python tool, offered to 14 teams, that moved 3,000+ scheduled jobs to single sign-on ahead of the deadline.",
+        "Planned and ran the move of 1,300+ jobs between data centers with no data loss and no downtime.",
+        "Automated credential rotation for 42+ production AWS accounts, preventing outages of up to 4 hours.",
+        "Built alerts that warn of expiring certificates 2 weeks ahead, and rotated keys and certificates on 200+ servers."
+      ]
+    },
+    {
+      "title": "Software Developer I",
+      "company": "Travelers Insurance",
+      "place": "Saint Paul, MN",
+      "dates": "June 2020 – Jan 2022",
+      "summary": "I built internal tools for insurance teams.",
+      "points": [
+        "Built a link-and-launch feature in Node.js and Java, and demoed it to 150+ internal users.",
+        "Wrote a Python tool that reads insurance premium documents, saving about 8 minutes per document."
+      ]
+    }
+  ],
+  "skills": [
+    {"area": "Languages", "items": "Python, SQL, Bash, Java, JavaScript, TypeScript"},
+    {"area": "Frameworks", "items": "Django, Flask, FastAPI, React, Node.js"},
+    {"area": "Cloud and DevOps", "items": "AWS (EC2, IAM, CloudWatch), Docker, Jenkins, Ansible, Linux, Splunk, Grafana"},
+    {"area": "AI", "items": "Claude, Copilot, Model Context Protocol (MCP), agentic workflows"},
+    {"area": "Testing and tools", "items": "PyTest, unittest, Git, GitHub, GitLab"}
+  ],
+  "volunteering": [
+    {"when": "2026", "what": "Volunteer, JPMorgan Chase GoodWorks Kids Meals"},
+    {"when": "2024", "what": "Mentor, All Star Code with JPMorgan Chase"},
+    {"when": "2023", "what": "Mentor, P33 StrongStart at Illinois Tech with JPMorgan Chase"},
+    {"when": "2022", "what": "Mentor, CodeDay"}
+  ],
+  "education": {
+    "school": "University of Minnesota, Twin Cities",
+    "degree": "B.A.Sc., Information Technology Infrastructure, Security Software",
+    "when": "May 2020"
+  }
+}

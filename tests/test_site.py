@@ -1,0 +1,66 @@
+"""Checks on the built site. Run with: python -m unittest discover tests"""
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from app import app, load  # noqa: E402
+from build import build  # noqa: E402
+
+
+class SiteTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = tempfile.TemporaryDirectory()
+        cls.out = Path(cls.folder.name) / "site"
+        app.config["LOCAL_BANNER"] = None
+        build(cls.out)
+        cls.pages = {p.name: p.read_text(encoding="utf-8") for p in cls.out.glob("*.html")}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.folder.cleanup()
+
+    def test_every_page_is_built(self):
+        self.assertEqual(
+            set(self.pages),
+            {"index.html", "projects.html", "experience.html", "education.html", "404.html"},
+        )
+
+    def test_links_and_images_inside_the_site_exist(self):
+        for name, html in self.pages.items():
+            for link in re.findall(r'(?:href|src)="(/[^"#]*)', html):
+                target = self.out / (link.strip("/") or "index")
+                found = target.is_file() or target.with_name(target.name + ".html").is_file()
+                self.assertTrue(found, f"{name} links to {link}, which doesn't exist")
+
+    def test_every_image_has_alt_text_set(self):
+        for name, html in self.pages.items():
+            for tag in re.findall(r"<img[^>]*>", html):
+                self.assertIn("alt=", tag, name)
+
+    def test_all_projects_are_listed(self):
+        for project in load("projects"):
+            for item in [project, *project.get("parts", [])]:
+                self.assertIn(item["name"], self.pages["projects.html"])
+
+    def test_no_phone_number_is_published(self):
+        for name, html in self.pages.items():
+            self.assertNotRegex(html, r"\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}", name)
+
+    def test_banner_never_reaches_the_public_site(self):
+        for name, html in self.pages.items():
+            self.assertNotIn('class="banner"', html, name)
+
+    def test_banner_shows_when_run_locally(self):
+        app.config["LOCAL_BANNER"] = "UAT: test environment"
+        self.addCleanup(app.config.update, LOCAL_BANNER=None)
+        self.assertIn('class="banner"', app.test_client().get("/").text)
+
+
+if __name__ == "__main__":
+    unittest.main()

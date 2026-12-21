@@ -1,76 +1,23 @@
-<!-- -->
-{% extends 'layout.html' %} <!-- Interhited from layout.html -->
-
-<!-- Header -->
-{% block Header %}
-<header class="w3-container w3-center awp_code_background" style="padding:240px 16px">
-  <!--<h1 style="color:white;font-family:Century Gothic;"> Austin Wong-Parker</h1>-->
-  <!--<h2 class="w3-margin "> MN-based Software Developer </h2-->
-  <center>
-  <!--<img src="/static/code_background.png" height="1500" width="1500">-->
-  <img class="w3-animate-top" src="/static/github_photo.png" height="370" width="350" >
-  <h1 class="w3-animate-top" style="color:white;font-family:Century Gothic;"> Austin Wong-Parker</h1>
-  <h2 class="w3-animate-fading" style="color:grey;font-family:Century Gothic;padding:230px;font-size: 12pt;"> Scroll down!</h2>
-</center>
-  <!--<button class="w3-button w3-black w3-padding-large w3-large w3-margin-top">Get Started</button>-->
-</header>
-{% endblock %}
-
-<!-- First Grid -->
-{% block body %}
-<div class="w3-row-padding w3-padding-64 w3-container">
-  <div class="w3-content">
-    <div class="w3-twothird">
-      <h1>Hello!</h1>
-      <h5 class="w3-padding-32">My name is Austin Wong-Parker. I graduated from the University of Minnesota in May 2020. I currently work as a professional software engineer in Chicago.</h5>
-      <p class="w3-text-grey"><a href='https://www.linkedin.com/in/a-w-p/'> LinkedIn</a> or <a href = "mailto: wongparker97@gmail.com">Email</a> is the best method to reach me. </p>
-    </div>
-
-    <div class="w3-third w3-center">
-      <img src="/static/cooper_and_austin_lakefront.png" height="370" width="350">
-    </div>
+{% extends "layout.html" %}
+{% block title %}Austin Wong-Parker, software engineer{% endblock %}
+{% block description %}Software engineer working in Python, automation, and reliable production systems. See my projects and experience.{% endblock %}
+{% block main %}
+<section class="hero">
+  <img class="photo" src="/static/img/austin.jpg" width="180" height="180" alt="Austin Wong-Parker">
+  <div>
+    <h1>{{ site.name }}</h1>
+    <p class="lead">Software engineer</p>
+    <p class="buttons">
+      <a class="button" href="mailto:{{ site.email }}">Email</a>
+      <a class="button" href="{{ site.linkedin }}">LinkedIn</a>
+      <a class="button" href="{{ site.github }}">GitHub</a>
+    </p>
   </div>
-</div>
-{% endblock %}
-
-<!-- Second Grid -->
-{% block body2 %}
-<div class="w3-row-padding w3-light-grey w3-padding-64 w3-container">
-  <div class="w3-content">
-    <div class="w3-third w3-center">
-      <img src="/static/austin_oakland.png" height="370" width="350">
-    </div>
-
-    <div class="w3-twothird">
-      <p style="padding-left:75px; color:grey">I was born in Texas; raised in Minnesota. I love golfing, spending time with my dog, gaming, and cooking! </p>
-      <p style="padding-left:75px; color:grey"> I began coding my junior year of high school - I took the AP CompSci class for java. Throughout college,
-                                                I developed in Python, C, C++, C#, HTML, and Assembly. </p>
-      <p style="padding-left:75px; color:grey"> I have been a professional software developer for 2 years with experience in Python Django, JavaScript Ember/Node, C# </p>
-
-      <p style="padding-left:75px; color:grey"> All my coding repositories are hosted on <a href='https://github.com/AustinWongParker'> Github.</a> </p>
-      <!--<p style="padding:75px" class="w3-text-grey">fildhgjkhdfj</p>-->
-    </div>
-  </div>
-</div>
-{% endblock %}
-
-<!-- Job Banner -->
-{% block job_banner %}
-<div class="w3-container w3-black w3-center w3-opacity w3-padding-64">
-    <h1 class="w3-margin w3-xlarge">Job Status: Employed.</h1>
-</div>
-{% endblock %}
-
-<!-- Footer -->
-{% block footer %}
-<footer class="w3-container w3-padding-64 w3-center w3-opacity">
-  <div class="w3-large">
-
-    <a style="" href="https://www.facebook.com/austin.wongparker" class="fa fa-facebook"></a>
-    <a href="https://www.instagram.com/austin.wp/" class="fa fa-instagram"></a>
-    <a href="https://www.linkedin.com/in/a-w-p/" class="fa fa-linkedin"></a>
-
- </div>
- <p>Have a great day!</p>
-</footer>
+</section>
+<section class="prose">
+  <p>Hello! I'm Austin. I build software that takes slow, error-prone work off people's hands, mostly in Python.</p>
+  <p>I work at <strong>JPMorgan Chase</strong> on trading and risk systems. I look after 300+ automated jobs there, and cut the time to recover a failed one from over two hours to 20 minutes. My <a href="/experience">experience page</a> has the rest.</p>
+  <p>Outside work I run <a href="https://www.wowconsumes.com"><strong>WoW Consumes</strong></a>, a website and in-game addon that helps World of Warcraft players prepare for boss fights. You can see it with my other <a href="/projects">projects</a>.</p>
+  <p>I enjoy teaching, and have mentored students through All Star Code, P33 StrongStart, and CodeDay. I was born in Texas and raised in Minnesota, and I like golfing, cooking, gaming, and time with my dog.</p>
+</section>
 {% endblock %}

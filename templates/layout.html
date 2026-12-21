@@ -1,104 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<title>Austin Wong-Parker</title>
-<meta charset="UTF-8">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="./static/style.css"> <!-- dot points to the same directory and the slash gives access to it-->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> <!-- -->
-<link href="//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css" rel="stylesheet"> <!-- https://coolestguidesontheplanet.com/creating-social-media-menu-icons-fontawesome/ -->
-
-<!-- CSS -->
-<style>
-body,h1,h2,h3,h4,h5,h6 {font-family: "Lato", sans-serif}
-.w3-bar,h1,button {font-family: "Montserrat", sans-serif}
-.fa-anchor,.fa-coffee {font-size:200px}
-</style>
+<title>{% block title %}{% endblock %}</title>
+<meta name="description" content="{% block description %}{% endblock %}">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:image" content="{{ site.url }}/static/img/austin.jpg">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
 <body>
-
-<!-- Navbar -->
-<div class="w3-top">
-  <div class="w3-bar w3-dark-grey w3-card w3-left-align w3-large">
-    <a class="w3-bar-item w3-button w3-hide-medium w3-hide-large w3-right w3-padding-large w3-hover-white w3-large " href="javascript:void(0);" onclick="myFunction()" title="Toggle Navigation Menu"><i class="fa fa-bars"></i></a>
-    <a href="/" class="w3-bar-item w3-button w3-padding-large w3-hover-white">Home</a>
-    <a href="projects" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-white">Projects</a>
-    <a href="education" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-white">Education</a>
-    <a href="https://www.linkedin.com/in/a-w-p/" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-white">Contact</a>
-<!--    <a href="blog" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-white">Blog</a>-->
+{% if banner %}<p class="banner">{{ banner }}</p>{% endif %}
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="/">{{ site.name }}</a>
+    <ul>
+      {% for path, label in [("/", "Home"), ("/projects", "Projects"), ("/experience", "Experience")] %}
+      <li><a href="{{ path }}"{% if request.path == path %} aria-current="page"{% endif %}>{{ label }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
+<main id="main" class="wrap">
+{% block main %}{% endblock %}
+</main>
+<footer>
+  <div class="wrap">
+    <span>{{ site.name }}</span>
+    <span><a href="mailto:{{ site.email }}">Email</a> <a href="{{ site.linkedin }}">LinkedIn</a> <a href="{{ site.github }}">GitHub</a></span>
   </div>
-
-  <!-- Navbar on small screens -->
-  <div id="navDemo" class="w3-bar-block w3-white w3-hide w3-hide-large w3-hide-medium w3-large">
-    <a href="projects" class="w3-bar-item w3-button w3-padding-large">Projects</a>
-    <a href="education" class="w3-bar-item w3-button w3-padding-large">Education</a>
-<!--    <a href="howto" class="w3-bar-item w3-button w3-padding-large">How to</a>-->
-<!--    <a href="blog" class="w3-bar-item w3-button w3-padding-large">Blog 4</a>-->
-  </div>
-</div>
-
-<!-- Header -->
-  {% block Header %}
-  {% endblock %}
-
-<!-- First Grid -->
-  {% block body %}    <!-- Blocks will substitute whatever the child html files want -->
-  {% endblock %}      <!-- For example, anywhere theres a block body, this will be substituted into here -->
-
-<!-- Second Grid -->
-  {% block body2 %}    <!-- Blocks will substitute whatever the child html files want -->
-  {% endblock %}      <!-- For example, anywhere theres a block body, this will be substituted into here -->
-
-<!-- Project 00 -->
-  {% block p00 %}
-  {% endblock %}
-
-<!-- Project 0 -->
-  {% block p0 %}
-  {% endblock %}
-
-<!-- Project 1 -->
-  {% block p1 %}
-  {% endblock %}
-
-<!-- Project 2 -->
-  {% block p2 %}
-  {% endblock %}
-
-<!-- Project 3 -->
-  {% block p3 %}
-  {% endblock %}
-
-<!-- Project 4 -->
-  {% block p4 %}
-  {% endblock %}
-
-<!-- Project 5 -->
-  {% block p5 %}
-  {% endblock %}
-
-<!-- Job Banner -->
-  {% block job_banner %}
-  {% endblock %}
-
-<!-- Footer -->
-{% block footer %}
-{% endblock %}
-
-
-<!-- JavaScript stuff -->
-<script>
-// Used to toggle the menu on small screens when clicking on the menu button
-function myFunction() {
-  var x = document.getElementById("navDemo");
-  if (x.className.indexOf("w3-show") == -1) {
-    x.className += " w3-show";
-  } else {
-    x.className = x.className.replace(" w3-show", "");
-  }
-}
-</script>
-
+</footer>
 </body>
 </html>

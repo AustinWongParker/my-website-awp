@@ -1,52 +1,70 @@
-# Austin Wong-Parker
-# Flask Website main program
+"""Austin Wong-Parker's portfolio.
 
+Pages live in templates/ and their text in content/. build.py turns this app
+into plain HTML files, so the public site has no server to run.
+"""
+import json
 import os
+import subprocess
+from pathlib import Path
 
-from flask import Flask, render_template, redirect, url_for
+from flask import Flask, redirect, render_template
 
-app = Flask(__name__) # app is an instance of the flask class.
+ROOT = Path(__file__).parent
 
-@app.route('/') # route decorator tells flask which URL to go through.
+app = Flask(__name__)
+app.config["LOCAL_BANNER"] = None  # set only when run locally, never by build.py
+
+
+def load(name):
+    return json.loads((ROOT / "content" / f"{name}.json").read_text(encoding="utf-8"))
+
+
+@app.context_processor
+def shared():
+    return {"banner": app.config["LOCAL_BANNER"], "site": load("site")}
+
+
+@app.route("/")
 def home():
-    return render_template('home.html')
-
-@app.route('/projects')
-def projects():
-    return render_template('projects.html')
-
-@app.route('/education')
-def education():
-    return render_template('education.html')
-
-@app.route('/contact')
-def contact():
-    return redirect('https://www.linkedin.com/in/a-w-p/')
-
-@app.route('/howto')
-def howto():
-    return render_template('howto.html')
-
-@app.route('/blog')
-def links():
-    return render_template('blog.html')
-
-@app.route('/gaming')
-def gaming():
-    return render_template('gaming.html')
-
-'''
-@app.route('/test')
-def test():
     return render_template("home.html")
-'''
 
-'''
-# Error handler
+
+@app.route("/projects")
+def projects():
+    return render_template("projects.html", projects=load("projects"))
+
+
+@app.route("/experience")
+def experience():
+    return render_template("experience.html", **load("experience"))
+
+
+@app.route("/education")  # address used by the old site
+def education():
+    return redirect("/experience#education")
+
+
 @app.errorhandler(404)
-def page_not_found:
-    return make_response(render_template("404.html"), 404)
-'''
+def not_found(_error):
+    return render_template("404.html"), 404
+
+
+def git(*args):
+    result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    return result.stdout.strip() if result.returncode == 0 else ""
+
+
+def local_banner():
+    """Says which copy this is, so a local copy is never mistaken for the public site."""
+    branch = git("branch", "--show-current") or "unknown branch"
+    if branch == "master":
+        return "Local production copy"
+    ahead = git("rev-list", "--count", "master..HEAD") or "?"
+    label = "UAT: test environment" if branch == "UAT" else f"Working copy: {branch}"
+    return f"{label}, {ahead} commit{'' if ahead == '1' else 's'} ahead of master"
+
 
 if __name__ == "__main__":
+    app.config["LOCAL_BANNER"] = local_banner()
     app.run(port=int(os.environ.get("PORT", 5000)))
