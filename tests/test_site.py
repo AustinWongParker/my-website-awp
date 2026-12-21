@@ -28,7 +28,7 @@ class SiteTest(unittest.TestCase):
     def test_every_page_is_built(self):
         self.assertEqual(
             set(self.pages),
-            {"index.html", "projects.html", "experience.html", "education.html", "404.html"},
+            {"index.html", "projects.html", "experience.html", "cooper.html", "education.html", "404.html"},
         )
 
     def test_links_and_images_inside_the_site_exist(self):
@@ -90,3 +90,21 @@ class HomeFollowsExperience(unittest.TestCase):
         for text in (job["title"], job["company"].replace("&", "&amp;")):
             self.assertIn(text, html)
 
+
+
+class Cooper(unittest.TestCase):
+    def test_age_goes_up_on_his_birthday(self):
+        from datetime import date
+        from app import COOPER_BORN, age
+        self.assertEqual(age(COOPER_BORN, date(2026, 11, 30)), 6)
+        self.assertEqual(age(COOPER_BORN, date(2026, 12, 1)), 7)
+        self.assertEqual(age(COOPER_BORN, date(2027, 6, 15)), 7)
+
+    def test_page_and_corner(self):
+        from datetime import date
+        from app import COOPER_BORN, age, app
+        client = app.test_client()
+        page = client.get("/cooper").get_data(as_text=True)
+        self.assertIn(f"This is my dog Cooper! {age(COOPER_BORN, date.today())} year old Aussie; he is crazy!!", page)
+        self.assertIn('class="gallery"', page)
+        self.assertIn('href="/cooper"', client.get("/projects").get_data(as_text=True))

@@ -1,0 +1,20 @@
+# Cooper's age is worked out when the site is built, so this rebuilds it on his birthday (1 December) each year.
+# It asks Render to redeploy master through a deploy hook. Set the hook once, in GitHub: Settings > Secrets and
+# variables > Actions > New repository secret, named RENDER_DEPLOY_HOOK, with the URL from Render's Settings > Deploy Hook.
+name: Cooper's birthday rebuild
+on:
+  schedule:
+    - cron: "0 12 1 12 *"  # 1 December, 12:00 UTC
+  workflow_dispatch:  # also runnable by hand from the Actions tab
+permissions: {}
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Render to rebuild the site
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "RENDER_DEPLOY_HOOK isn't set, so nothing was rebuilt."; exit 1; fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Render is rebuilding the site."

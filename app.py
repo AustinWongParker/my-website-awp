@@ -4,6 +4,7 @@ Pages live in templates/ and their text in content/. build.py turns this app
 into plain HTML files, so the public site has no server to run.
 """
 import json
+from datetime import date
 import os
 import subprocess
 from pathlib import Path
@@ -50,6 +51,23 @@ def projects():
 @app.route("/experience")
 def experience():
     return render_template("experience.html", **load("experience"))
+
+
+COOPER_BORN = date(2019, 12, 1)
+PHOTOS = (".jpg", ".jpeg", ".png", ".webp")
+
+
+def age(born, today):
+    """Whole years old on `today`: the number goes up on the birthday itself."""
+    return today.year - born.year - ((today.month, today.day) < (born.month, born.day))
+
+
+@app.route("/cooper")
+def cooper():
+    """Cooper's page. His age is worked out when the page is built, and every photo in static/img/cooper is shown."""
+    folder = ROOT / "static" / "img" / "cooper"
+    photos = sorted(p.name for p in folder.iterdir() if p.suffix.lower() in PHOTOS)
+    return render_template("cooper.html", age=age(COOPER_BORN, date.today()), photos=photos)
 
 
 @app.route("/education")  # address used by the old site

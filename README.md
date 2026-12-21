@@ -21,6 +21,14 @@ On Windows, run `start.bat` and open http://localhost:5000. It needs Python 3.12
 3. Run it again with `--apply` to update `content/experience.json`. Your summaries, stack lines and bullet points
    stay as they are. A new job gets LinkedIn's description as a starting summary for you to fill in.
 
+## Cooper
+
+- **Photos:** drop photos into `static/img/cooper/`. His page shows every .jpg, .png or .webp there, three across, in
+  file-name order.
+- **Age:** worked out from his birthday (1 December 2019) whenever the site is built. A GitHub Action
+  (`.github/workflows/cooper-birthday.yml`) rebuilds the site each 1 December. It needs one secret in GitHub,
+  `RENDER_DEPLOY_HOOK`, holding the deploy hook URL from Render's Settings page.
+
 ## How it's laid out
 
 | Path | What's in it |

@@ -19,6 +19,9 @@ services:
       - type: rewrite
         source: /experience
         destination: /experience.html
+      - type: rewrite
+        source: /cooper
+        destination: /cooper.html
       - type: redirect
         source: /education
         destination: /experience#education

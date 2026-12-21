@@ -127,3 +127,17 @@ dd { margin: 0; }
   .part { margin-left: calc(-72px - 1rem); }
   .row { grid-template-columns: 1fr; gap: .25rem; }
 }
+
+/* Cooper, in the bottom right corner of every page. He pops out when pointed at. */
+.cooper { position: fixed; z-index: 10; right: 20px; bottom: 20px; border-radius: 50%; transition: transform .2s ease-out; }
+.cooper img { display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 3px solid #1c1f1e; box-shadow: 0 3px 12px #0007; }
+.cooper:hover, .cooper:focus-visible { transform: translate(-6px, -6px) scale(1.35) rotate(-6deg); }
+.cooper:hover img { border-color: var(--button); }
+@media (prefers-reduced-motion: reduce) { .cooper { transition: none; } }
+@media (max-width: 620px) { .cooper { right: 12px; bottom: 12px; } .cooper img { width: 52px; height: 52px; } footer .wrap { padding-bottom: 80px; } }
+
+/* Cooper's page: his photos, three across */
+.cooper-intro { font-size: 1.25rem; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: 2rem; padding: 0; list-style: none; }
+.gallery img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+@media (max-width: 480px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
