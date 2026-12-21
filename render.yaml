@@ -1,0 +1,24 @@
+# Render's setup for the public site. Create it in Render as a Blueprint from this repository.
+# Every push to master is tested, built and published by itself.
+services:
+  - type: web
+    runtime: static
+    name: my-website-awp
+    branch: master
+    autoDeployTrigger: commit
+    buildCommand: pip install -r requirements.txt && python -m unittest discover tests && python build.py
+    staticPublishPath: ./_site
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+    # Render serves files by their exact name, so each page address needs a rewrite to its file.
+    routes:
+      - type: rewrite
+        source: /projects
+        destination: /projects.html
+      - type: rewrite
+        source: /experience
+        destination: /experience.html
+      - type: redirect
+        source: /education
+        destination: /experience#education

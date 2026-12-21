@@ -27,7 +27,8 @@ Every change goes to `UAT` first, then to production. Nothing skips UAT, fixes i
 Releases only ever fast-forward, so production runs the exact commit tested on UAT.
 
 The repository is public. Never commit keys, phone numbers, transcripts or resume PDFs.
-Pushing `master` publishes the site through GitHub Pages (`.github/workflows/pages.yml`).
+Pushing `master` publishes the site on Render (`render.yaml`). The domain's DNS is on Squarespace.
+A new page needs a rewrite in `render.yaml`; the tests check for it.
 
 ## Team workflow
 

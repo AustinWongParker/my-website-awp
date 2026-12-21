@@ -1,4 +1,5 @@
-/* Alpine palette: pine #173126, slate #344851, meadow #3f6c29, sage #8a9a73, mist #c7d0d9 */
+/* Warm alpine palette. Light mode: stone and moss. */
+/* Source colors: pine #173126, slate #344851, meadow #3f6c29, sage #8a9a73, mist #c7d0d9 */
 @font-face {
   font-family: Figtree;
   src: url("fonts/figtree.woff2") format("woff2");
@@ -6,13 +7,13 @@
   font-display: swap;
 }
 :root {
-  --bg: #f7f9fa;
-  --band: #e9edf1;
+  --bg: #e6e3d6;
+  --band: #d8dbc9;
   --heading: #173126;
-  --text: #344851;
-  --muted: #56676f;
-  --line: #c7d0d9;
-  --accent: #3f6c29;
+  --text: #2e3f45;
+  --muted: #4b5a52;
+  --line: #bcc2ac;
+  --accent: #355d22;
   --button: #3f6c29;
   --on-button: #fff;
 }

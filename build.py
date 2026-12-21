@@ -1,7 +1,7 @@
-"""Build the public version of the site: plain files in _site/ for GitHub Pages.
+"""Build the public version of the site: plain files in _site/ for Render.
 
 Run it with: python build.py
-GitHub Actions runs it on every push to master.
+Render runs it on every push to master (see render.yaml).
 """
 import shutil
 from html import escape
@@ -45,11 +45,11 @@ def build(out):
         if response.status_code == 200:
             target.write_bytes(response.data)
         elif 300 <= response.status_code < 400:
-            # GitHub Pages can't send redirects, so write a page that forwards instead
+            # A static host can't send redirects by itself, so write a page that forwards instead
             target.write_text(REDIRECT_PAGE.format(url=escape(response.location)), encoding="utf-8")
         else:
             raise SystemExit(f"{path} returned {response.status_code}, stopping the build")
-    # GitHub Pages shows this file for any address that doesn't exist
+    # Shown for addresses that don't exist
     (out / "404.html").write_bytes(client.get("/404").data)
 
 

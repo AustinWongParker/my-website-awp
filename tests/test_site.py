@@ -56,6 +56,14 @@ class SiteTest(unittest.TestCase):
         for name, html in self.pages.items():
             self.assertNotIn('class="banner"', html, name)
 
+    def test_render_rewrites_point_at_built_pages(self):
+        config = (ROOT / "render.yaml").read_text(encoding="utf-8")
+        for destination in re.findall(r"destination: (/\S+\.html)", config):
+            self.assertTrue((self.out / destination.lstrip("/")).is_file(), destination)
+        for page in self.pages:
+            if page not in ("index.html", "404.html", "education.html"):
+                self.assertIn(f"source: /{page[:-5]}\n", config, f"{page} has no address on Render")
+
     def test_banner_shows_when_run_locally(self):
         app.config["LOCAL_BANNER"] = "UAT: test environment"
         self.addCleanup(app.config.update, LOCAL_BANNER=None)
