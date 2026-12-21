@@ -40,7 +40,14 @@ def shared():
 
 @app.route("/")
 def home():
-    return render_template("home.html", latest=load("experience")["jobs"][0])  # newest job, kept in step with Experience
+    jobs = load("experience")["jobs"]
+    return render_template("home.html", latest=jobs[0],  # newest job, kept in step with Experience
+                           employed=employed(jobs, date.today()))
+
+
+def employed(jobs, today):
+    """True if a job on the Experience page is current: no end date, or one still to come."""
+    return any(not j["end"] or j["end"] > today.strftime("%Y-%m") for j in jobs)
 
 
 @app.route("/projects")

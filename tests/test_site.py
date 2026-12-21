@@ -108,3 +108,19 @@ class Cooper(unittest.TestCase):
         self.assertIn(f"This is my dog Cooper! {age(COOPER_BORN, date.today())} year old Aussie; he is crazy!!", page)
         self.assertIn('class="gallery"', page)
         self.assertIn('href="/cooper"', client.get("/projects").get_data(as_text=True))
+
+
+class OpenToWork(unittest.TestCase):
+    def test_current_job_means_employed(self):
+        from datetime import date
+        from app import employed
+        today = date(2026, 12, 21)
+        self.assertFalse(employed([{"end": "2026-12"}, {"end": "2022-06"}], today))
+        self.assertTrue(employed([{"end": ""}], today))
+        self.assertTrue(employed([{"end": "2027-03"}], today))
+
+    def test_home_shows_one_status(self):
+        from app import app
+        html = app.test_client().get("/").get_data(as_text=True)
+        self.assertEqual(html.count('class="open"'), 1)
+
