@@ -77,6 +77,18 @@ footer a { margin-left: 1rem; }
 @media (prefers-color-scheme: dark) {
   .home { background-image: url("img/code-dark.svg"); }
 }
+/* Behind the text column, the code is softened and blurred, with edges that blend into the sides */
+.home { overflow-x: clip; }
+.home main { position: relative; }
+.home main::before {
+  content: "";
+  position: absolute;
+  inset: 0 -3rem;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(3px);
+  mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+}
 .hero { display: grid; grid-template-columns: 180px 1fr; gap: 4rem; align-items: center; margin-bottom: 2.5rem; }
 .photo { display: block; border-radius: 50%; box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--line); }
 .lead { font-size: 1.2rem; }
