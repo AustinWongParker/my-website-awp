@@ -73,7 +73,7 @@ footer a { margin-left: 1rem; }
 .button:hover { text-decoration: underline; }
 
 /* Python code across the whole home page background (body class "home") */
-.home { background: var(--bg) url("img/code-light.svg") left top / auto repeat; }
+.home { background: var(--bg) url("img/code-light.svg") left top / auto no-repeat; }
 @media (prefers-color-scheme: dark) {
   .home { background-image: url("img/code-dark.svg"); }
 }
