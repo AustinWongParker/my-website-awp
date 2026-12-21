@@ -148,6 +148,11 @@ dd { margin: 0; }
 
 /* Cooper's page: his photos, three across */
 .cooper-intro { font-size: 1.25rem; }
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: 2rem; padding: 0; list-style: none; }
-.gallery img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
-@media (max-width: 480px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 2rem; padding: 0; list-style: none; }
+/* Each photo sits slightly raised off the page, like a print, and lifts a little more when pointed at */
+.gallery li { border-radius: 10px; background: var(--band); padding: 5px; transform: translateY(-3px);
+  box-shadow: 0 2px 4px #0003, 0 10px 22px -6px #0007; transition: transform .25s ease-out, box-shadow .25s ease-out; }
+.gallery li:hover { transform: translateY(-8px) scale(1.04); box-shadow: 0 4px 8px #0003, 0 20px 34px -8px #0008, 0 0 18px 2px #ffc93c55; }
+.gallery img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 7px; }
+@media (max-width: 480px) { .gallery { gap: .6rem; } .gallery li { padding: 3px; } }
+@media (prefers-reduced-motion: reduce) { .gallery li { transition: none; } .gallery li:hover { transform: translateY(-3px); } }
