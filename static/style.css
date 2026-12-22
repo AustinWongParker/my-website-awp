@@ -100,9 +100,11 @@ footer a:hover, footer a:focus-visible { color: #ffd25e; text-shadow: 0 0 8px #f
   .home::before { background-image: url("img/code-dark.svg"); }
 }
 /* The portrait, the name and the bubbles stand out in front of the code */
-.home .photo { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--line), 0 14px 34px #0000008c; transition: box-shadow .3s ease-out; }
-/* The portrait's gold ring glows while the mouse is over the name */
-.home .hero:has(h1:hover) .photo { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px #ffd25e, 0 0 26px 8px #ffc93c88, 0 14px 34px #0000008c; }
+.home .photo { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--line), 0 14px 34px #0000008c; transition: box-shadow .3s ease-out, transform .3s ease-out; }
+/* The portrait's gold ring glows while the mouse is over the portrait or the name; over the portrait it also grows 20% */
+.home .photo:hover { transform: scale(1.2); }
+@media (prefers-reduced-motion: reduce) { .home .photo:hover { transform: none; } }
+.home .photo:hover, .home .hero:has(h1:hover) .photo { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px #ffd25e, 0 0 26px 8px #ffc93c88, 0 14px 34px #0000008c; }
 .home .hero h1, .home .lead, .home .open { text-shadow: 0 0 2px var(--bg), 0 0 10px var(--bg), 0 0 22px var(--bg); }
 .home .button { box-shadow: 0 6px 16px #0000006b; }
 /* A backdrop behind the name, title, status and buttons that lifts them off the code */
