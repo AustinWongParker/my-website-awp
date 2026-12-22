@@ -21,7 +21,7 @@
   <nav class="wrap" aria-label="Main">
     <a class="brand" href="/">{{ site.name }}</a>
     <ul>
-      {% for path, label in [("/", "Home"), ("/projects", "Projects"), ("/experience", "Experience")] %}
+      {% for path, label in [("/", "Home"), ("/experience", "Experience"), ("/projects", "Projects")] %}
       <li><a href="{{ path }}"{% if request.path == path %} aria-current="page"{% endif %}>{{ label }}</a></li>
       {% endfor %}
     </ul>
