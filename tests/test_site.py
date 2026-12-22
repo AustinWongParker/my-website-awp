@@ -106,7 +106,7 @@ class Cooper(unittest.TestCase):
         from app import COOPER_BORN, age, app
         client = app.test_client()
         page = client.get("/cooper").get_data(as_text=True)
-        self.assertIn(f"This is my dog Cooper! {age(COOPER_BORN, date.today())} year old Aussie.", page)
+        self.assertIn(f"This is my dog, Cooper! {age(COOPER_BORN, date.today())} year old Aussie.", page)
         self.assertIn('class="gallery"', page)
         self.assertIn('href="/cooper"', client.get("/projects").get_data(as_text=True))
 
