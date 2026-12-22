@@ -88,7 +88,7 @@ footer a:hover, footer a:focus-visible { color: #ffd25e; text-shadow: 0 0 8px #f
 /* Python code across the whole home page background (body class "home") */
 /* A spotlight on top of it: the code fades out gradually toward the middle, with no edges */
 .home {
-  --spotlight: radial-gradient(ellipse 62rem 110rem at 50% 18rem, var(--bg) 32%, color-mix(in srgb, var(--bg) 82%, transparent) 58%, transparent 100%);
+  --spotlight: radial-gradient(ellipse 62rem 110rem at 50% 18rem, var(--bg) 24%, color-mix(in srgb, var(--bg) 68%, transparent) 48%, transparent 88%);
   background: var(--spotlight), url("img/code-light.svg") left top / auto no-repeat, var(--bg);
 }
 @media (prefers-color-scheme: dark) {
