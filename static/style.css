@@ -161,24 +161,24 @@ footer a:hover, footer a:focus-visible { color: #ffd25e; text-shadow: 0 0 8px #f
   40% { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px #ffd25e, 0 0 26px 8px #ffc93c88; }
 }
 .home .hero .photo, .home .hero h1, .home .lead, .home .open, .home .buttons .button, .bubble:first-child {
-  animation: suit-up 1.2s cubic-bezier(.2, 1.25, .35, 1) var(--delay, 0s) backwards;
+  animation: suit-up 2.4s cubic-bezier(.2, 1.25, .35, 1) var(--delay, 0s) backwards;
 }
-.home .hero .photo { --from-x: -70vw; --from-y: -20vh; --spin: -35deg; --size: .5; --delay: .1s;
-  animation: suit-up 1.2s cubic-bezier(.2, 1.25, .35, 1) .1s backwards, lock-on .9s ease-out 3.1s; }
-.home .hero h1 { --from-y: -60vh; --spin: 6deg; --delay: .45s; }
-.home .lead { --from-x: 80vw; --spin: -10deg; --delay: .8s; }
-.home .open { --from-x: -60vw; --from-y: 30vh; --spin: 12deg; --delay: 1.1s; }
-.home .buttons .button:nth-child(1) { --from-y: 70vh; --spin: -40deg; --size: .6; --delay: 1.4s; }
-.home .buttons .button:nth-child(2) { --from-x: 50vw; --from-y: -50vh; --spin: 30deg; --size: .6; --delay: 1.6s; }
-.home .buttons .button:nth-child(3) { --from-x: 80vw; --from-y: 20vh; --spin: 50deg; --size: .6; --delay: 1.8s; }
-.bubble:first-child { --from-x: -80vw; --from-y: 15vh; --spin: -8deg; --delay: 2.1s; }
-.bubble:nth-child(n+2) { animation: rise-in 1.6s ease-out var(--delay) backwards; }
-.bubble:nth-child(2) { --delay: 2.9s; }
-.bubble:nth-child(3) { --delay: 3.4s; }
-.bubble:nth-child(4) { --delay: 3.9s; }
+.home .hero .photo { --from-x: -70vw; --from-y: -20vh; --spin: -35deg; --size: .5; --delay: .2s;
+  animation: suit-up 2.4s cubic-bezier(.2, 1.25, .35, 1) .2s backwards, lock-on 1.8s ease-out 6.6s; }
+.home .hero h1 { --from-y: -60vh; --spin: 6deg; --delay: .9s; }
+.home .lead { --from-x: 80vw; --spin: -10deg; --delay: 1.6s; }
+.home .open { --from-x: -60vw; --from-y: 30vh; --spin: 12deg; --delay: 2.2s; }
+.home .buttons .button:nth-child(1) { --from-y: 70vh; --spin: -40deg; --size: .6; --delay: 2.8s; }
+.home .buttons .button:nth-child(2) { --from-x: 50vw; --from-y: -50vh; --spin: 30deg; --size: .6; --delay: 3.2s; }
+.home .buttons .button:nth-child(3) { --from-x: 80vw; --from-y: 20vh; --spin: 50deg; --size: .6; --delay: 3.6s; }
+.bubble:first-child { --from-x: -80vw; --from-y: 15vh; --spin: -8deg; --delay: 4.2s; }
+.bubble:nth-child(n+2) { animation: rise-in 3.2s ease-out var(--delay) backwards; }
+.bubble:nth-child(2) { --delay: 5s; }
+.bubble:nth-child(3) { --delay: 6s; }
+.bubble:nth-child(4) { --delay: 7s; }
 /* Shake on hover. The entrance stays in the list so it doesn't replay when the mouse leaves. */
-.bubble:first-child:hover { animation: suit-up 1.2s cubic-bezier(.2, 1.25, .35, 1) var(--delay) backwards, wobble .45s ease-in-out; }
-.bubble:nth-child(n+2):hover { animation: rise-in 1.6s ease-out var(--delay) backwards, wobble .45s ease-in-out; }
+.bubble:first-child:hover { animation: suit-up 2.4s cubic-bezier(.2, 1.25, .35, 1) var(--delay) backwards, wobble .45s ease-in-out; }
+.bubble:nth-child(n+2):hover { animation: rise-in 3.2s ease-out var(--delay) backwards, wobble .45s ease-in-out; }
 @media (prefers-reduced-motion: reduce) {
   .home .hero .photo, .home .hero h1, .home .lead, .home .open, .home .buttons .button, .bubble, .bubble:hover { animation: none !important; }
 }
