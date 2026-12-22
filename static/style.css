@@ -137,13 +137,9 @@ html, .home { overflow-x: clip; }
   60% { transform: rotate(-.35deg) translateX(-1px); }
   80% { transform: rotate(.2deg) translateX(1px); }
 }
-/* Home page entrance: the portrait flies in and locks into place, the name and buttons fade in,
+/* Home page entrance: the portrait glows gold once, the name and buttons fade in,
    then the four bubbles rise from below and fade into their spots, one after another. CSS only, no script.
    "backwards" holds each piece hidden until its turn, then lets go, so hover effects still work after. */
-@keyframes fly-in {
-  from { opacity: 0; transform: translate(-70vw, -20vh) rotate(-35deg) scale(.5); }
-  70% { opacity: 1; }
-}
 @keyframes fade-in {
   from { opacity: 0; }
 }
@@ -154,7 +150,7 @@ html, .home { overflow-x: clip; }
   0%, 100% { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--line); }
   40% { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px #ffd25e, 0 0 26px 8px #ffc93c88; }
 }
-.home .hero .photo { animation: fly-in 2.4s cubic-bezier(.2, 1.25, .35, 1) .2s backwards, lock-on 1.8s ease-out 2.6s; }
+.home .hero .photo { animation: lock-on 1.8s ease-out 1s; }
 .home .hero > div { animation: fade-in 2.4s ease-out 1.2s backwards; }
 .bubble { animation: rise-in 3.2s ease-out var(--delay) backwards; }
 .bubble:nth-child(1) { --delay: 4s; }
