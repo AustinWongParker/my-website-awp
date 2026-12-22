@@ -164,23 +164,18 @@ html, .home { overflow-x: clip; }
   letter-spacing: .02em;
 }
 .bubble:last-child { margin-bottom: 0; }
-/* Home page entrance: the name section is there from the start and the portrait glows gold once as it loads,
+/* Home page entrance: the portrait and name section are there from the start,
    then the three bubbles rise from below and fade into their spots, one after another. CSS only, no script.
    "backwards" holds each piece hidden until its turn, then lets go, so hover effects still work after. */
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(5rem); }
 }
-@keyframes lock-on {
-  0%, 100% { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--line), 0 14px 34px #0000008c; }
-  40% { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px #ffd25e, 0 0 26px 8px #ffc93c88, 0 14px 34px #0000008c; }
-}
-.home .hero .photo { animation: lock-on 3.6s ease-out; }  /* as soon as the page loads */
 .bubble { --rise: 3.2s; animation: rise-in var(--rise) ease-out var(--delay) backwards; }
 .bubble:nth-child(1) { --delay: 1.4s; --rise: 2s; }
 .bubble:nth-child(2) { --delay: 4s; }
 .bubble:nth-child(3) { --delay: 6s; }
 @media (prefers-reduced-motion: reduce) {
-  .home .hero .photo, .bubble { animation: none !important; }
+  .bubble { animation: none !important; }
 }
 @media (prefers-color-scheme: dark) {
   .bubble { --slate-top: #435b66; --slate-bottom: #3b515b; --rim: #4f6772; color: #e3e9ed; box-shadow: inset 0 1px 0 #ffffff14, 0 16px 38px #0000009e; }
