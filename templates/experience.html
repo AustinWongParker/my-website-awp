@@ -6,9 +6,13 @@
 <article class="row">
   <p class="when">{{ job.start | month }} – {{ job.end | month }}<br>{{ job.place }}</p>
   <div>
-    {% if job.logos %}<p class="logos">{% for company, file in job.logos %}<img src="/static/img/logos/{{ file }}" alt="{{ company }} logo" width="48" height="48">{% endfor %}</p>{% endif %}
-    <h2>{{ job.title }}</h2>
-    <p class="company">{{ job.company }}</p>
+    <div class="job-head">
+      {% if job.logos %}<p class="logos">{% for company, file in job.logos %}<img src="/static/img/logos/{{ file }}" alt="{{ company }} logo" width="48" height="48">{% endfor %}</p>{% endif %}
+      <div>
+        <h2>{{ job.title }}</h2>
+        <p class="company">{{ job.company }}</p>
+      </div>
+    </div>
     <p>{{ job.summary }}</p>
     {% if job.stack %}<p class="tech"><strong>Stack:</strong> {{ job.stack }}</p>{% endif %}
     {% if job.points %}<ul>{% for point in job.points %}<li>{{ point }}</li>{% endfor %}</ul>{% endif %}

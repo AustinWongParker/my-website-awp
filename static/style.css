@@ -194,8 +194,11 @@ html, .home { overflow-x: clip; }
 .row { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; }
 .row p:first-child { margin-top: 0; }
 article.row { margin-top: 2.5rem; }
-/* Employer logos sit at the top right of each job */
-.logos { float: right; display: flex; gap: .4rem; margin: 0 0 .5rem 1rem; }
+/* Employer logos sit to the left of each job's title and company */
+.job-head { display: flex; align-items: center; gap: .9rem; margin-bottom: .6rem; }
+.job-head h2 { margin: 0; }
+.job-head .company { margin-bottom: 0; }
+.logos { display: flex; flex: none; gap: .4rem; margin: 0; }
 .logos img { width: 48px; height: 48px; border-radius: 10px; box-shadow: 0 0 0 1px #ffffff1f, 0 4px 10px #0006; }
 @media (max-width: 640px) { .logos img { width: 36px; height: 36px; } }
 .when { color: var(--muted); font-size: .9375rem; }
