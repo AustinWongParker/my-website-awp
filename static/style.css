@@ -232,7 +232,7 @@ dd { margin: 0; }
 .chalk-title span, .cooper-intro span { -webkit-background-clip: text; background-clip: text; color: transparent; }
 /* "Cooper" is drawn as hollow outline letters, the way you'd letter a sign on a chalkboard: a yellow chalk
    stroke with no fill, broken up by the chalk dust (used here as a mask) */
-.cooper-page main { padding-top: 1.75rem; }
+.cooper-page main { padding-top: .75rem; }
 .chalk-title { display: inline-block; margin-top: 0; margin-bottom: 1.6rem; font-size: 3.6rem; font-weight: 900; letter-spacing: .08em; transform: rotate(-6deg); }
 .chalk-title span { -webkit-text-stroke: 2.5px #f3d36b; -webkit-mask: url("img/chalk-yellow.svg") 0 0 / 240px; mask: url("img/chalk-yellow.svg") 0 0 / 240px; filter: drop-shadow(0 0 4px #ffe08a40); }
 .cooper-intro { margin-top: 0; font-family: "Segoe Print", "Bradley Hand", "Ink Free", "Comic Neue", cursive; font-size: 1.8rem; }
