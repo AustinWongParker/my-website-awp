@@ -86,7 +86,7 @@ class HomeFollowsExperience(unittest.TestCase):
         from app import app
         job = json.loads((Path(__file__).resolve().parent.parent / "content" / "experience.json").read_text("utf-8"))["jobs"][0]
         html = app.test_client().get("/").get_data(as_text=True)
-        self.assertIn("My most recent experience:", html)
+        self.assertIn("<h2>Experience</h2>", html)
         for text in (job["title"], job["company"].replace("&", "&amp;")):
             self.assertIn(text, html)
 
