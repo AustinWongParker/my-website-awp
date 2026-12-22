@@ -186,6 +186,12 @@ html, .home { overflow-x: clip; }
 
 .project { display: grid; grid-template-columns: 144px 1fr; gap: 1.5rem; margin-top: 2.75rem; }
 .project p { max-width: 40rem; }
+/* A curved arrow from a project's icon down to the part that belongs to it (static/img/arrow-part.svg, drawn in --muted) */
+.project.part { position: relative; }
+.project.part::before {
+  content: ""; position: absolute; left: -100px; top: -32px; width: 92px; height: 80px;
+  background: var(--muted); -webkit-mask: url("img/arrow-part.svg") no-repeat; mask: url("img/arrow-part.svg") no-repeat;
+}
 /* Each project's links sit beside its name, after a dot */
 .project-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; }
 .project-head h2, .project-head h3 { margin: 0; }
@@ -222,6 +228,7 @@ dd { margin: 0; }
   .photo { width: 140px; height: 140px; }
   .project { grid-template-columns: 72px 1fr; gap: 1rem; }
   .project .icon { width: 72px; height: 72px; }
+  .project.part::before { left: -56px; top: -22px; width: 50px; height: 44px; -webkit-mask-size: contain; mask-size: contain; }
   .part { margin-left: calc(-72px - 1rem); }
   .row { grid-template-columns: 1fr; gap: .25rem; }
 }
