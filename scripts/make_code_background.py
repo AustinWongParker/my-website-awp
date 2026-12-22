@@ -1,4 +1,4 @@
-"""Draw the home page's code background: six tall panels of code side by side,
+"""Draw the home page's code background: six panels of code, three across and two down,
 into static/img/code-dark.svg and code-light.svg.
 
 Usage: python scripts/make_code_background.py static/img PANEL PANEL ...
@@ -13,7 +13,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 SIZE, LINE, CHAR = 16, 24, 0.55          # font size, line height, character width per px of font
-COLS, PANEL_W, PANEL_H, GAP, TITLE = 6, 520, 4200, 30, 48
+COLS, PANEL_W, PANEL_H, GAP, TITLE = 3, 760, 1150, 30, 48  # sized so both rows fit a 1440px-wide home page
 
 THEMES = {
     "code-dark.svg": {"text": "#c7d0d9", "keyword": "#b5c69c", "string": "#e0c98f", "comment": "#8a9a73",
