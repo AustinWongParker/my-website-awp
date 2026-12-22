@@ -203,7 +203,8 @@ dd { margin: 0; }
 @media (max-width: 620px) { .cooper { right: 12px; bottom: 12px; } .cooper img { width: 52px; height: 52px; } footer .wrap { padding-bottom: 80px; } }
 
 /* Cooper's page: his photos, three across */
-.cooper-intro { font-size: 1.25rem; }
+/* Handwritten look from fonts already on the visitor's device; nothing is downloaded */
+.cooper-intro { font-family: "Segoe Print", "Bradley Hand", "Ink Free", "Comic Neue", cursive; font-size: 1.5rem; }
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 2rem; padding: 0; list-style: none; }
 /* Each photo sits slightly raised off the page, like a print, and lifts a little more when pointed at */
 .gallery li { border-radius: 10px; background: var(--band); padding: 5px; transform: translateY(-3px);
