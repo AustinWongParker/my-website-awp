@@ -14,7 +14,8 @@ Austin Wong-Parker's portfolio for hiring managers: a small Flask app that `buil
 - Test: `.venv/Scripts/python -m unittest discover tests` (no network needed)
 - LinkedIn: `.venv/Scripts/python scripts/linkedin_sync.py <export .zip>` shows how Experience differs from the
   user's LinkedIn data export; `--apply` updates `content/experience.json`. Never commit the export.
-- Projects use original icons. Don't add Blizzard, Discord or employer logos.
+- Projects use original icons. Don't add Blizzard or Discord logos. Employer logos (from each company's LinkedIn page,
+  saved in `static/img/logos/`) appear only on the Experience page.
 - The site has no JavaScript or outside requests. Keep it that way unless the user asks.
 
 ## Environments

@@ -66,9 +66,30 @@ def projects():
     return render_template("projects.html", projects=load("projects"))
 
 
+# Each employer's logo, from its LinkedIn page, saved in static/img/logos/ under this name (any image type).
+# A job shows the logos of every company it covers; a logo whose file is missing is simply left out.
+LOGOS = {"JPMorgan Chase & Co.": "jpmorganchase", "RedShelf": "redshelf", "Travelers Insurance": "travelers",
+         "HelpSystems": "helpsystems", "Honeywell": "honeywell", "Comtrol": "comtrol"}
+
+
+def logos(job):
+    """The logo files for a job's companies, as (company, file name) pairs."""
+    folder = ROOT / "static" / "img" / "logos"
+    found = []
+    for company in job.get("covers") or [job["company"]]:
+        name = LOGOS.get(company)
+        files = sorted(folder.glob(f"{name}.*")) if name and folder.is_dir() else []
+        if files:
+            found.append((company, files[0].name))
+    return found
+
+
 @app.route("/experience")
 def experience():
-    return render_template("experience.html", **load("experience"))
+    content = load("experience")
+    for job in content["jobs"]:
+        job["logos"] = logos(job)
+    return render_template("experience.html", **content)
 
 
 COOPER_BORN = date(2019, 12, 1)
