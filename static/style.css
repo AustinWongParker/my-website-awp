@@ -87,19 +87,21 @@ footer a:hover, footer a:focus-visible { color: #ffd25e; text-shadow: 0 0 8px #f
 
 /* Python code across the whole home page background (body class "home") */
 /* On top of it, a plain panel behind the text column with a hard edge on each side.
-   --edge is the 1px line along those edges: set it to var(--bg) to hide the line. */
+   --panel is its color, a deep slate that goes with the bubbles.
+   --edge is the 1px line along those edges: set it to var(--panel) to hide the line. */
 .home {
   --edge: var(--line);
+  --panel: #efede4;
   --half: 28rem;
   --spotlight: linear-gradient(to right,
     transparent calc(50% - var(--half)), var(--edge) calc(50% - var(--half)),
-    var(--edge) calc(50% - var(--half) + 1px), var(--bg) calc(50% - var(--half) + 1px),
-    var(--bg) calc(50% + var(--half) - 1px), var(--edge) calc(50% + var(--half) - 1px),
+    var(--edge) calc(50% - var(--half) + 1px), var(--panel) calc(50% - var(--half) + 1px),
+    var(--panel) calc(50% + var(--half) - 1px), var(--edge) calc(50% + var(--half) - 1px),
     var(--edge) calc(50% + var(--half)), transparent calc(50% + var(--half)));
   background: var(--spotlight), url("img/code-light.svg") left top / auto no-repeat, var(--bg);
 }
 @media (prefers-color-scheme: dark) {
-  .home { background: var(--spotlight), url("img/code-dark.svg") left top / auto no-repeat, var(--bg); }
+  .home { --panel: #1a262b; background: var(--spotlight), url("img/code-dark.svg") left top / auto no-repeat, var(--bg); }
 }
 html, .home { overflow-x: clip; }
 .home main { position: relative; }
