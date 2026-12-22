@@ -186,6 +186,11 @@ html, .home { overflow-x: clip; }
 
 .project { display: grid; grid-template-columns: 144px 1fr; gap: 1.5rem; margin-top: 2.75rem; }
 .project p { max-width: 40rem; }
+/* Each project's links sit beside its name, after a dot */
+.project-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; }
+.project-head h2, .project-head h3 { margin: 0; }
+.project-head .dot { color: var(--muted); font-size: 1.4rem; line-height: 1; }
+.project-head .button { padding-block: .3rem; font-size: .875rem; }
 .icon { display: block; border-radius: 16px; }
 .tech { color: var(--muted); font-size: .9375rem; }
 .part { grid-template-columns: 88px 1fr; margin-top: 2rem; }
