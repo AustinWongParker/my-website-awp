@@ -16,7 +16,7 @@ worked out rather than typed in.
   it's never out of date and never needs editing.
 - **Cooper's age.** My dog's page works out his age from his birthday, and the same scheduled job rebuilds the site on
   it each December.
-- **Open to work.** The "Looking for new opportunities" line appears on its own when no job on the Experience page is
+- **Open to work.** The "Open to new opportunities" line appears on its own when no job on the Experience page is
   current, and goes away when one is.
 - **One source for work history.** Every job lives in a single file, `content/experience.json`. The Experience page
   and the home page's summary are both built from it, so they can't disagree.
