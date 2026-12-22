@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from app import app, load  # noqa: E402
+from app import CAREER_START, years_of_experience  # noqa: E402
 from build import build  # noqa: E402
 
 
@@ -76,6 +77,25 @@ class SiteTest(unittest.TestCase):
         self.assertIn('class="banner"', app.test_client().get("/").text)
 
 
+
+class YearsOfExperience(unittest.TestCase):
+    """The home page counts years since June 2020, always rounded up."""
+
+    def test_rounds_up(self):
+        from datetime import date
+        start = date(2020, 6, 1)
+        self.assertEqual(years_of_experience(start, date(2024, 6, 1)), 4)   # exactly 4 years
+        self.assertEqual(years_of_experience(start, date(2024, 6, 2)), 5)   # 4 years and a day
+        self.assertEqual(years_of_experience(start, date(2024, 7, 1)), 5)   # 4 years and a month
+        self.assertEqual(years_of_experience(start, date(2025, 5, 31)), 5)
+        self.assertEqual(years_of_experience(start, date(2020, 12, 1)), 1)
+
+    def test_home_page_shows_it(self):
+        from datetime import date
+        page = app.test_client().get("/").get_data(as_text=True)
+        self.assertIn(f"{years_of_experience(CAREER_START, date.today())} years of experience", page)
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -124,4 +144,3 @@ class OpenToWork(unittest.TestCase):
         from app import app
         html = app.test_client().get("/").get_data(as_text=True)
         self.assertEqual(html.count('class="open"'), 1)
-

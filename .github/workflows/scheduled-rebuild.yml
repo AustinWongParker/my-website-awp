@@ -1,10 +1,12 @@
-# Cooper's age is worked out when the site is built, so this rebuilds it on his birthday (1 December) each year.
+# Some numbers on the site are worked out when it's built, so this rebuilds it when they change each year:
+# my years of experience on 2 June (rounded up, so it goes up the day after the anniversary) and Cooper's age on 1 December.
 # It asks Render to redeploy master through a deploy hook. Set the hook once, in GitHub: Settings > Secrets and
 # variables > Actions > New repository secret, named RENDER_DEPLOY_HOOK, with the URL from Render's Settings > Deploy Hook.
-name: Cooper's birthday rebuild
+name: Scheduled rebuild
 on:
   schedule:
-    - cron: "0 12 1 12 *"  # 1 December, 12:00 UTC
+    - cron: "0 12 2 6 *"   # 2 June, 12:00 UTC: years of experience
+    - cron: "0 12 1 12 *"  # 1 December, 12:00 UTC: Cooper's age
   workflow_dispatch:  # also runnable by hand from the Actions tab
 permissions: {}
 jobs:

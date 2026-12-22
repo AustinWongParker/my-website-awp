@@ -42,7 +42,18 @@ def shared():
 def home():
     jobs = load("experience")["jobs"]
     return render_template("home.html", jobs=jobs,  # every job's title, kept in step with Experience
-                           employed=employed(jobs, date.today()))
+                           employed=employed(jobs, date.today()),
+                           years=years_of_experience(CAREER_START, date.today()))
+
+
+CAREER_START = date(2020, 6, 1)  # my first full-time software job, June 2020
+
+
+def years_of_experience(start, today):
+    """Years since `start`, rounded up: 4 years and a day already counts as 5. Exactly 4 years is 4.
+    It's worked out when the site is built; .github/workflows/scheduled-rebuild.yml rebuilds it each 2 June."""
+    whole = age(start, today)
+    return whole + (today > start.replace(year=start.year + whole))
 
 
 def employed(jobs, today):
