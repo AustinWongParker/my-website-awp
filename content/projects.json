@@ -1,7 +1,7 @@
 [
   {
     "name": "WoW Consumes",
-    "icon": "wowconsumes.svg",
+    "icon": "free-action-potion.jpg",
     "url": "https://www.wowconsumes.com",
     "summary": "A website that shows World of Warcraft players which potions and buffs the top raiders use on each boss, so nobody has to guess or read an outdated guide.",
     "tech": "Python, JavaScript, and the Warcraft Logs API. The server uses only Python's standard library.",
@@ -9,7 +9,7 @@
     "parts": [
       {
         "name": "WoW Consumes addon",
-        "icon": "addon.svg",
+        "icon": "curseforge.svg",
         "url": "https://github.com/AustinWongParker/wowconsumes-addon",
         "summary": "The in-game companion. Pick a boss and it lists what to bring, checks what you already have, and makes those items glow in your bags.",
         "tech": "Lua, with automated tests that run against a simulated game client on every push.",
@@ -19,7 +19,7 @@
   },
   {
     "name": "Reaction Role Bot",
-    "icon": "rolebot.svg",
+    "icon": "discord.svg",
     "url": "https://github.com/AustinWongParker/mav-bot",
     "summary": "A Discord bot that lets members choose their own roles. React to a message with an emoji to get the role, and remove the reaction to drop it.",
     "tech": "Python and discord.py. Roles are set in one config file, and the README walks a beginner through setup.",
