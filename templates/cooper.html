@@ -1,8 +1,10 @@
 {% extends "layout.html" %}
 {% block description %}Meet Cooper, my Australian Shepherd.{% endblock %}
 {% block main %}
-<h1>Cooper</h1>
-<p class="cooper-intro"><span>This is my dog Cooper! {{ age }} year old Aussie.</span></p>
+<div class="chalkboard">
+  <h1 class="chalk-title"><span>Cooper</span></h1>
+  <p class="cooper-intro"><span>This is my dog Cooper! {{ age }} year old Aussie.</span></p>
+</div>
 <ul class="gallery">
   {% for photo in photos %}<li><img src="/static/img/cooper/{{ photo }}" alt="Cooper, photo {{ loop.index }}" loading="lazy"></li>
   {% endfor %}

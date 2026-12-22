@@ -226,19 +226,17 @@ dd { margin: 0; }
 @media (max-width: 620px) { .cooper { right: 12px; bottom: 12px; } .cooper img { width: 52px; height: 52px; } footer .wrap { padding-bottom: 80px; } }
 
 /* Cooper's page: his photos, three across */
-/* Cooper's intro looks like white chalk on a board: a handwriting font from the visitor's own device,
-   filled with a dusty, speckled white (static/img/chalk.svg) and a faint chalk-dust haze */
-.cooper-intro { font-family: "Segoe Print", "Bradley Hand", "Ink Free", "Comic Neue", cursive; font-size: 1.8rem; }
-.cooper-intro span {
-  background: url("img/chalk.svg") 0 0 / 240px;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 1px #ffffff59) drop-shadow(0 0 6px #ffffff1f);
-}
+/* Cooper's page opens like a chalkboard: his name in big block letters of coarse yellow chalk, tilted a little,
+   and the intro in handwritten white chalk (a handwriting font from the visitor's own device).
+   The chalk dust is static/img/chalk*.svg, clipped to the letters. */
+.chalk-title span, .cooper-intro span { -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chalk-title { display: inline-block; margin-bottom: .4rem; font-size: 3rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; transform: rotate(-2deg); }
+.chalk-title span { background-image: url("img/chalk-yellow.svg"); background-size: 240px; filter: drop-shadow(0 0 1px #ffe08a66) drop-shadow(0 0 10px #ffe08a26); }
+.cooper-intro { margin-top: 0; font-family: "Segoe Print", "Bradley Hand", "Ink Free", "Comic Neue", cursive; font-size: 1.8rem; }
+.cooper-intro span { background-image: url("img/chalk.svg"); background-size: 240px; filter: drop-shadow(0 0 1px #ffffff80) drop-shadow(0 0 6px #ffffff26); }
 /* In light mode the page is pale, so the chalk gets its own board */
 @media (prefers-color-scheme: light) {
-  .cooper-intro { display: inline-block; padding: .6rem 1.4rem; border: 6px solid #8a6a46; border-radius: 6px; background: #24332d; box-shadow: inset 0 0 24px #0008; }
+  .chalkboard { display: inline-block; padding: 1rem 1.8rem .4rem; border: 6px solid #8a6a46; border-radius: 6px; background: #24332d; box-shadow: inset 0 0 24px #0008; }
 }
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 2rem; padding: 0; list-style: none; }
 /* Each photo sits slightly raised off the page, like a print, and lifts a little more when pointed at */
