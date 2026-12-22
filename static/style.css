@@ -138,7 +138,8 @@ html, .home { overflow-x: clip; }
 .bubble .job h3 { margin: 0; font-size: 1.15rem; color: inherit; }
 .bubble .job .company { margin: .15rem 0 0; color: inherit; }
 .bubble .job .when { color: inherit; opacity: .75; }
-.bubble .more { margin-top: .9rem; }
+.bubble .more { margin-top: 1.1rem; }
+.bubble .more .button { display: inline-block; }
 /* Title bar across the top of a bubble: a darker slate than the body */
 .bubble h2 {
   margin: calc(-1 * var(--pad-y)) calc(-1 * var(--pad-x)) 1rem;
