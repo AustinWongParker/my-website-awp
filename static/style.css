@@ -148,14 +148,14 @@ html, .home { overflow-x: clip; }
   40% { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px #ffd25e, 0 0 26px 8px #ffc93c88; }
 }
 .home .hero .photo { animation: lock-on 1.8s ease-out 1s; }
-.home .hero > div { animation: fade-in 2.4s ease-out 1.2s backwards; }
-.bubble { animation: rise-in 3.2s ease-out var(--delay) backwards; }
-.bubble:nth-child(1) { --delay: 4s; }
+.home .hero > div { animation: fade-in 1.4s ease-out .4s backwards; }
+.bubble { --rise: 3.2s; animation: rise-in var(--rise) ease-out var(--delay) backwards; }
+.bubble:nth-child(1) { --delay: 1.4s; --rise: 2s; }
 .bubble:nth-child(2) { --delay: 5s; }
 .bubble:nth-child(3) { --delay: 6s; }
 .bubble:nth-child(4) { --delay: 7s; }
 /* Shake on hover. The entrance stays in the list so it doesn't replay when the mouse leaves. */
-.bubble:hover { animation: rise-in 3.2s ease-out var(--delay) backwards, wobble .45s ease-in-out; }
+.bubble:hover { animation: rise-in var(--rise) ease-out var(--delay) backwards, wobble .45s ease-in-out; }
 @media (prefers-reduced-motion: reduce) {
   .home .hero .photo, .home .hero > div, .bubble, .bubble:hover { animation: none !important; }
 }
