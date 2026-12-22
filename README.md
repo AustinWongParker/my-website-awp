@@ -2,45 +2,53 @@
 
 My portfolio: [www.austinwongparker.com](https://www.austinwongparker.com)
 
-It's a small Python and Flask app that gets built into plain HTML and CSS, so pages load fast and hosting is free. There is no JavaScript or tracking, and the font ([Figtree](https://github.com/erikdkennedy/figtree)) is served from the site itself.
+A small Python and Flask app that's built into plain HTML and CSS, so pages load fast and hosting is free. There's no
+JavaScript, no tracking and no outside requests, and the font ([Figtree](https://github.com/erikdkennedy/figtree)) is
+served from the site itself.
 
-## Run it
+## What keeps it up to date by itself
 
-On Windows, run `start.bat` and open http://localhost:5000. It needs Python 3.12 or newer and installs Flask by itself the first time.
+I built the site to maintain itself: each fact on it comes from one place, and anything that changes over time is
+worked out rather than typed in.
 
-## Keeping Experience in step with LinkedIn
+- **Years of experience.** The home page says "7 years of experience", counted from my first engineering job in June
+  2020 and always rounded up. A scheduled GitHub Action rebuilds the site each 2 June, the day the number goes up, so
+  it's never out of date and never needs editing.
+- **Cooper's age.** My dog's page works out his age from his birthday, and the same scheduled job rebuilds the site on
+  it each December.
+- **Open to work.** The "Looking for new opportunities" line appears on its own when no job on the Experience page is
+  current, and goes away when one is.
+- **One source for work history.** Every job lives in a single file, `content/experience.json`. The Experience page
+  and the home page's summary are both built from it, so they can't disagree.
+- **LinkedIn sync.** A script reads LinkedIn's data export and reports where the site's work history differs: new
+  jobs, changed dates or places. It can apply those changes while keeping the hand-written summaries and bullet points.
+- **Photo gallery.** Cooper's page shows whatever photos are in his folder, so adding one is just adding a file.
+- **A background made from my own code.** The home page's background is six panels of real code from my public
+  repositories, drawn into an image with syntax highlighting by a script, so it can be redrawn whenever the code
+  changes.
 
-1. On LinkedIn: Settings > Data privacy > Get a copy of your data, tick Positions, and request it. LinkedIn emails a link.
-2. Save the .zip somewhere outside this folder, then run:
+## How changes reach the site
 
-   ```
-   .venv\Scripts\python scripts\linkedin_sync.py C:\path\to\Basic_LinkedInDataExport.zip
-   ```
-
-   It lists what differs: changed dates or places, and jobs LinkedIn has that the site doesn't.
-3. Run it again with `--apply` to update `content/experience.json`. Your summaries, stack lines and bullet points
-   stay as they are. A new job gets LinkedIn's description as a starting summary for you to fill in.
-
-## Cooper
-
-- **Photos:** drop photos into `static/img/cooper/`. His page shows every .jpg, .png or .webp there, three across, in
-  file-name order, up to 300.
-- **Age:** worked out from his birthday (1 December 2019) whenever the site is built. A GitHub Action
-  (`.github/workflows/scheduled-rebuild.yml`) rebuilds the site each 1 December, and each 2 June for the
-  home page's years of experience (counted from June 2020, rounded up). It needs one secret in GitHub,
-  `RENDER_DEPLOY_HOOK`, holding the deploy hook URL from Render's Settings page.
+- **Tested before it's published.** Every push to `master` runs the test suite, builds the site and publishes it on
+  [Render](https://render.com). If a test fails, nothing is published.
+- **A test environment first.** Changes land on a `UAT` branch, which shows a banner saying how many commits it's ahead
+  of production. Production only ever fast-forwards to a commit that was already tested on UAT.
+- **Tests for the things that break quietly:** every page builds, every internal link and image exists and has alt
+  text, every page address is set up on the host, the home page matches the Experience page, years and ages round
+  correctly, no phone number is ever published, and every page fits the security policy.
+- **Security headers.** A strict Content Security Policy that only allows the site's own files, which works because
+  the pages have no scripts or inline styles.
 
 ## How it's laid out
 
 | Path | What's in it |
 |---|---|
-| `content/` | The text: projects, experience, and contact links. Most updates only touch this. |
+| `content/` | The text: projects, experience, and contact links |
 | `templates/` | The page layouts |
 | `static/` | Styles and images |
-| `app.py` | The Flask app |
-| `build.py` | Turns the app into plain files in `_site/` |
-| `tests/` | Tests: `python -m unittest discover tests` |
-
-To add a project, put a 144 by 144 icon in `static/img/` and add an entry to `content/projects.json`.
-
-It's hosted on [Render](https://render.com) as a static site, set up by `render.yaml`. Every push to `master` runs the tests, builds the site, and publishes it.
+| `app.py` | The Flask app, including the date calculations |
+| `build.py` | Turns the app into plain files |
+| `scripts/` | The LinkedIn sync and the code-background generator |
+| `tests/` | The test suite |
+| `.github/workflows/` | The scheduled rebuilds |
+| `render.yaml` | Hosting: build steps, page addresses and security headers |
