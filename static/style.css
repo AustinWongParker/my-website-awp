@@ -168,7 +168,7 @@ html, .home { overflow-x: clip; }
 .home .hero > div { animation: fade-in 1.4s ease-out .4s backwards; }
 .bubble { --rise: 3.2s; animation: rise-in var(--rise) ease-out var(--delay) backwards; }
 .bubble:nth-child(1) { --delay: 1.4s; --rise: 2s; }
-.bubble:nth-child(2) { --delay: 5s; }
+.bubble:nth-child(2) { --delay: 4s; }
 .bubble:nth-child(3) { --delay: 6s; }
 @media (prefers-reduced-motion: reduce) {
   .home .hero .photo, .home .hero > div, .bubble { animation: none !important; }
