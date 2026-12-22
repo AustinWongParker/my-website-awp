@@ -11,7 +11,7 @@ served from the site itself.
 I built the site to maintain itself: each fact on it comes from one place, and anything that changes over time is
 worked out rather than typed in.
 
-- **Years of experience.** The home page says "7 years of experience", counted from my first engineering job in June
+- **Years of experience.** The home page shows my years of experience, counted from my first engineering job in June
   2020 and always rounded up. A scheduled GitHub Action rebuilds the site each 2 June, the day the number goes up, so
   it's never out of date and never needs editing.
 - **Cooper's age.** My dog's page works out his age from his birthday, and the same scheduled job rebuilds the site on
