@@ -91,7 +91,8 @@ footer a:hover, footer a:focus-visible { color: #ffd25e; text-shadow: 0 0 8px #f
   .home { background-image: url("img/code-dark.svg"); }
 }
 /* Behind the text column, the code is softened and blurred, with edges that blend into the sides */
-.home { overflow-x: clip; }
+html, .home { overflow-x: clip; }
+@media (max-width: 40rem) { .home main::before { inset: 0; mask-image: none; } }
 .home main { position: relative; }
 .home main::before {
   content: "";
