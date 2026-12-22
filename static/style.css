@@ -86,45 +86,33 @@ footer a:hover, footer a:focus-visible { color: #ffd25e; text-shadow: 0 0 8px #f
 @media (prefers-reduced-motion: reduce) { .button, .button span { transition: none; } .button:hover, .button:hover span { transform: none; } }
 
 /* Python code across the whole home page background (body class "home") */
-.home { background: var(--bg) url("img/code-light.svg") left top / auto no-repeat; }
+/* A spotlight on top of it: the code fades out gradually toward the middle, with no edges */
+.home {
+  --spotlight: radial-gradient(ellipse 62rem 110rem at 50% 18rem, var(--bg) 32%, color-mix(in srgb, var(--bg) 82%, transparent) 58%, transparent 100%);
+  background: var(--spotlight), url("img/code-light.svg") left top / auto no-repeat, var(--bg);
+}
 @media (prefers-color-scheme: dark) {
-  .home { background-image: url("img/code-dark.svg"); }
+  .home { background: var(--spotlight), url("img/code-dark.svg") left top / auto no-repeat, var(--bg); }
 }
-/* Behind the text column, the code is softened and blurred, with edges that blend into the sides */
 html, .home { overflow-x: clip; }
-@media (max-width: 40rem) { .home main::before { inset: 0; mask-image: none; } }
 .home main { position: relative; }
-.home main::before {
-  content: "";
-  position: absolute;
-  inset: 0 -3rem;
-  z-index: -1;
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  backdrop-filter: blur(3px);
-  mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
-}
 .hero { display: grid; grid-template-columns: 180px 1fr; gap: 4rem; align-items: center; margin-bottom: 2.5rem; }
 .photo { display: block; border-radius: 50%; box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--line); }
 .lead { font-size: 1.2rem; }
 .open { color: var(--accent); font-weight: 600; }
 .prose p { margin: 0 0 1.1rem; max-width: 46rem; }
-/* Home page: each paragraph sits in its own rounded marble bubble */
+/* Home page: each paragraph sits in its own rounded marble bubble.
+   The marble is an SVG texture made from noise (static/img/marble-*.svg); each bubble shows a different part of it. */
 .bubble {
   --pad-y: 1.4rem; --pad-x: 1.9rem;
-  --marble: #f6f4ec; --cloud: #e4e2d6; --vein: #8c968a33; --vein-soft: #8c968a1f; --rim: #cfd2c2;
+  --marble: #f6f4ec; --rim: #cfd2c2; --vein-at: 0 0;
   max-width: 46rem;
   margin: 0 0 1.5rem;
   padding: var(--pad-y) var(--pad-x);
   overflow: hidden;
   border: 1px solid var(--rim);
   border-radius: 2rem;
-  background:
-    linear-gradient(118deg, transparent 31%, var(--vein) 31.6%, transparent 32.8%),
-    linear-gradient(104deg, transparent 63%, var(--vein-soft) 63.8%, transparent 66%),
-    linear-gradient(160deg, transparent 47%, var(--vein-soft) 47.5%, transparent 48.6%),
-    radial-gradient(ellipse 60% 90% at 12% 20%, var(--cloud), transparent 70%),
-    radial-gradient(ellipse 50% 80% at 88% 85%, var(--cloud), transparent 70%),
-    var(--marble);
+  background: var(--marble) url("img/marble-light.svg") var(--vein-at) / 1200px auto no-repeat;
   box-shadow: inset 0 1px 0 #ffffff80, 0 6px 18px #0000001f;
 }
 .bubble p { margin: 0; }
@@ -138,7 +126,9 @@ html, .home { overflow-x: clip; }
   font-size: 1.05rem;
   letter-spacing: .02em;
 }
-.bubble:nth-child(2n) { background-position: 40% 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+.bubble:nth-child(2) { --vein-at: -420px -60px; }
+.bubble:nth-child(3) { --vein-at: -150px -330px; }
+.bubble:nth-child(4) { --vein-at: -440px -480px; }
 .bubble:last-child { margin-bottom: 0; }
 @keyframes wobble {
   0%, 100% { transform: rotate(0); }
@@ -147,12 +137,15 @@ html, .home { overflow-x: clip; }
   60% { transform: rotate(-.35deg) translateX(-1px); }
   80% { transform: rotate(.2deg) translateX(1px); }
 }
-/* Home page "suit-up": the pieces fly in from every side and lock into place,
-   then the last three bubbles rise and fade into their spots. CSS only, no script.
-   "backwards" holds each piece off-screen until its turn, then lets go, so hover effects still work after. */
-@keyframes suit-up {
-  from { opacity: 0; transform: translate(var(--from-x, 0), var(--from-y, 0)) rotate(var(--spin, 0)) scale(var(--size, 1)); }
+/* Home page entrance: the portrait flies in and locks into place, the name and buttons fade in,
+   then the four bubbles rise from below and fade into their spots, one after another. CSS only, no script.
+   "backwards" holds each piece hidden until its turn, then lets go, so hover effects still work after. */
+@keyframes fly-in {
+  from { opacity: 0; transform: translate(-70vw, -20vh) rotate(-35deg) scale(.5); }
   70% { opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
 }
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(5rem); }
@@ -161,30 +154,20 @@ html, .home { overflow-x: clip; }
   0%, 100% { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--line); }
   40% { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px #ffd25e, 0 0 26px 8px #ffc93c88; }
 }
-.home .hero .photo, .home .hero h1, .home .lead, .home .open, .home .buttons .button, .bubble:first-child {
-  animation: suit-up 2.4s cubic-bezier(.2, 1.25, .35, 1) var(--delay, 0s) backwards;
-}
-.home .hero .photo { --from-x: -70vw; --from-y: -20vh; --spin: -35deg; --size: .5; --delay: .2s;
-  animation: suit-up 2.4s cubic-bezier(.2, 1.25, .35, 1) .2s backwards, lock-on 1.8s ease-out 6.6s; }
-.home .hero h1 { --from-y: -60vh; --spin: 6deg; --delay: .9s; }
-.home .lead { --from-x: 80vw; --spin: -10deg; --delay: 1.6s; }
-.home .open { --from-x: -60vw; --from-y: 30vh; --spin: 12deg; --delay: 2.2s; }
-.home .buttons .button:nth-child(1) { --from-y: 70vh; --spin: -40deg; --size: .6; --delay: 2.8s; }
-.home .buttons .button:nth-child(2) { --from-x: 50vw; --from-y: -50vh; --spin: 30deg; --size: .6; --delay: 3.2s; }
-.home .buttons .button:nth-child(3) { --from-x: 80vw; --from-y: 20vh; --spin: 50deg; --size: .6; --delay: 3.6s; }
-.bubble:first-child { --from-x: -80vw; --from-y: 15vh; --spin: -8deg; --delay: 4.2s; }
-.bubble:nth-child(n+2) { animation: rise-in 3.2s ease-out var(--delay) backwards; }
+.home .hero .photo { animation: fly-in 2.4s cubic-bezier(.2, 1.25, .35, 1) .2s backwards, lock-on 1.8s ease-out 2.6s; }
+.home .hero > div { animation: fade-in 2.4s ease-out 1.2s backwards; }
+.bubble { animation: rise-in 3.2s ease-out var(--delay) backwards; }
+.bubble:nth-child(1) { --delay: 4s; }
 .bubble:nth-child(2) { --delay: 5s; }
 .bubble:nth-child(3) { --delay: 6s; }
 .bubble:nth-child(4) { --delay: 7s; }
 /* Shake on hover. The entrance stays in the list so it doesn't replay when the mouse leaves. */
-.bubble:first-child:hover { animation: suit-up 2.4s cubic-bezier(.2, 1.25, .35, 1) var(--delay) backwards, wobble .45s ease-in-out; }
-.bubble:nth-child(n+2):hover { animation: rise-in 3.2s ease-out var(--delay) backwards, wobble .45s ease-in-out; }
+.bubble:hover { animation: rise-in 3.2s ease-out var(--delay) backwards, wobble .45s ease-in-out; }
 @media (prefers-reduced-motion: reduce) {
-  .home .hero .photo, .home .hero h1, .home .lead, .home .open, .home .buttons .button, .bubble, .bubble:hover { animation: none !important; }
+  .home .hero .photo, .home .hero > div, .bubble, .bubble:hover { animation: none !important; }
 }
 @media (prefers-color-scheme: dark) {
-  .bubble { --marble: #1f3a2f; --cloud: #2b463b; --vein: #d9e2dc2e; --vein-soft: #d9e2dc17; --rim: #3b5649; box-shadow: inset 0 1px 0 #ffffff14, 0 8px 22px #00000059; }
+  .bubble { --marble: #1f3a2f; --rim: #3b5649; background-image: url("img/marble-dark.svg"); box-shadow: inset 0 1px 0 #ffffff14, 0 8px 22px #00000059; }
 }
 @media (max-width: 640px) { .bubble { --pad-y: 1.1rem; --pad-x: 1.25rem; border-radius: 1.5rem; } }
 
