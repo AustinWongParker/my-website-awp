@@ -62,9 +62,12 @@ header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid #2b302e;
 header a, footer a { color: #b5c69c; }
 header .brand { color: #f1f4f6; }
 nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; padding-block: 1.1rem; }
-nav ul { display: flex; gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+nav ul { display: flex; gap: .6rem; margin: -.3rem 0; padding: 0; list-style: none; }
+nav ul a { display: inline-block; padding: .3rem .8rem; border-radius: 999px; transition: color .25s, text-shadow .25s, background-color .25s; }
 nav a { text-decoration: none; }
-nav a:hover, nav [aria-current] { text-decoration: underline; }
+/* The page you're on sits in a lighter charcoal pill; other links glow gold on hover, like the footer's */
+nav [aria-current] { background: #2f3532; box-shadow: inset 0 0 0 1px #3d4541; color: #f1f4f6; }
+nav ul a:hover, nav ul a:focus-visible { color: #ffd25e; text-shadow: 0 0 8px #ffb300aa; }
 .brand { font-weight: 700; color: var(--heading); }
 
 main { flex: 1; width: 100%; padding-block: 4rem; } /* fills the window, so the footer sits at the bottom */
