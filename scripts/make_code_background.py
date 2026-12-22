@@ -4,7 +4,7 @@ into static/img/code-dark.svg and code-light.svg.
 Usage: python scripts/make_code_background.py static/img PANEL PANEL ...
   where each PANEL is "path/to/file:first line:last line:title", e.g. "bot.py:276:335:Reaction Role Bot · bot.py"
 
-The page stretches the picture to its full width and repeats it down the page if the page is taller.
+The page fixes the picture behind everything, scaled to cover the screen, so the code stays still while the page scrolls.
 Only use files from public repositories: the picture is published with the site.
 """
 import re
@@ -13,7 +13,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 SIZE, LINE, CHAR = 16, 24, 0.55          # font size, line height, character width per px of font
-COLS, PANEL_W, PANEL_H, GAP, TITLE = 3, 760, 1150, 30, 48  # sized so both rows fit a 1440px-wide home page
+COLS, PANEL_W, PANEL_H, GAP, TITLE = 3, 760, 705, 30, 48  # a 16:10 picture, so it covers a screen without much cropping
 
 THEMES = {
     "code-dark.svg": {"text": "#c7d0d9", "keyword": "#b5c69c", "string": "#e0c98f", "comment": "#8a9a73",

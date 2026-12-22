@@ -57,7 +57,8 @@ p { margin: .6rem 0; }
 
 /* Charcoal navbar and footer in both modes, with light text */
 header, footer { background: #1c1f1e; }
-header { position: relative; z-index: 5; border-bottom: 1px solid #2b302e; }
+/* The navbar stays at the top of the screen while the page scrolls */
+header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid #2b302e; }
 header a, footer a { color: #b5c69c; }
 header .brand { color: #f1f4f6; }
 nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; padding-block: 1.1rem; }
@@ -85,11 +86,18 @@ footer a:hover, footer a:focus-visible { color: #ffd25e; text-shadow: 0 0 8px #f
 .button:hover span, .button:focus-visible span { filter: drop-shadow(0 0 4px #ffd25e) drop-shadow(0 0 8px #ffb300); transform: scale(1.15); }
 @media (prefers-reduced-motion: reduce) { .button, .button span { transition: none; } .button:hover, .button:hover span { transform: none; } }
 
-/* Six panels of code from my public repos as the home page background, stretched to the
-   page's full width and repeated down a long page. Made by scripts/make_code_background.py. */
-.home { background: url("img/code-light.svg") left top / max(100%, 60rem) auto repeat-y, var(--bg); }
+/* Six panels of code from my public repos behind the home page. The picture is pinned to the screen
+   and scaled to cover it, so the code stays still while the page scrolls over it.
+   A fixed layer rather than background-attachment, which phones ignore. Made by scripts/make_code_background.py. */
+.home::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("img/code-light.svg") center top / cover no-repeat;
+}
 @media (prefers-color-scheme: dark) {
-  .home { background-image: url("img/code-dark.svg"); }
+  .home::before { background-image: url("img/code-dark.svg"); }
 }
 /* The portrait, the name and the bubbles stand out in front of the code */
 .home .photo { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--line), 0 14px 34px #0000008c; transition: box-shadow .3s ease-out; }
