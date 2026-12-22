@@ -84,11 +84,12 @@ class HomeFollowsExperience(unittest.TestCase):
     def test_home_shows_the_newest_job(self):
         import json
         from app import app
-        job = json.loads((Path(__file__).resolve().parent.parent / "content" / "experience.json").read_text("utf-8"))["jobs"][0]
+        jobs = json.loads((Path(__file__).resolve().parent.parent / "content" / "experience.json").read_text("utf-8"))["jobs"]
         html = app.test_client().get("/").get_data(as_text=True)
         self.assertIn("<h2>Experience</h2>", html)
-        for text in (job["title"], job["company"].replace("&", "&amp;")):
-            self.assertIn(text, html)
+        for job in jobs:  # every job's title and company, as on the Experience page
+            for text in (job["title"], job["company"].replace("&", "&amp;")):
+                self.assertIn(text, html)
 
 
 

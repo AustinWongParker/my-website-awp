@@ -41,7 +41,7 @@ def shared():
 @app.route("/")
 def home():
     jobs = load("experience")["jobs"]
-    return render_template("home.html", latest=jobs[0],  # newest job, kept in step with Experience
+    return render_template("home.html", jobs=jobs,  # every job's title, kept in step with Experience
                            employed=employed(jobs, date.today()))
 
 

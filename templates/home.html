@@ -23,15 +23,15 @@
   </div>
   <div class="bubble">
     <h2>Experience</h2>
-    <p><strong>{{ latest.title }}</strong> at <strong>{{ latest.company }}</strong>, {{ latest.start | month }} – {{ latest.end | month }}. {{ latest.summary }}{% if latest.points %} {{ latest.points[0] }}{% endif %} My <a href="/experience">experience page</a> has the rest.</p>
+    {% for job in jobs %}<div class="row job">
+      <p class="when">{{ job.start | month }} – {{ job.end | month }}<br>{{ job.place }}</p>
+      <div><h3>{{ job.title }}</h3><p class="company">{{ job.company }}</p></div>
+    </div>
+    {% endfor %}<p class="more">Details are on my <a href="/experience">experience page</a>.</p>
   </div>
   <div class="bubble">
     <h2>Personal</h2>
     <p>I was born in Texas and raised in Minnesota, and I like golfing, cooking, gaming, and time with my dog. Outside work I like building side projects, mostly tools for the video games I play and automating tasks in my daily life. You can see a few of them on my <a href="/projects">projects</a> page.</p>
-  </div>
-  <div class="bubble">
-    <h2>Volunteer</h2>
-    <p>I enjoy teaching, and have mentored students through All Star Code, P33 StrongStart, and CodeDay.</p>
   </div>
 </section>
 {% endblock %}
