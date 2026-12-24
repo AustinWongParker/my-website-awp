@@ -57,6 +57,9 @@ class SiteTest(unittest.TestCase):
                     for tag in re.findall(r'<a [^>]*href="' + re.escape(url) + '"[^>]*>', html):
                         self.assertIn('target="_blank"', tag, url)
                         self.assertIn('rel="noopener"', tag, url)
+        intro = re.search(r"Find more of my code on (<a [^>]*>)", html).group(1)
+        self.assertIn('target="_blank"', intro)
+        self.assertIn('rel="noopener"', intro)
 
     def test_no_phone_number_is_published(self):
         for name, html in self.pages.items():
