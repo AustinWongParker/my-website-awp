@@ -49,6 +49,15 @@ class SiteTest(unittest.TestCase):
             for item in [project, *project.get("parts", [])]:
                 self.assertIn(item["name"], self.pages["projects.html"])
 
+    def test_project_links_open_in_a_new_tab(self):
+        html = self.pages["projects.html"]
+        for project in load("projects"):
+            for item in [project, *project.get("parts", [])]:
+                for url in [item["url"], *(link["url"] for link in item.get("links", []))]:
+                    for tag in re.findall(r'<a [^>]*href="' + re.escape(url) + '"[^>]*>', html):
+                        self.assertIn('target="_blank"', tag, url)
+                        self.assertIn('rel="noopener"', tag, url)
+
     def test_no_phone_number_is_published(self):
         for name, html in self.pages.items():
             self.assertNotRegex(html, r"\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}", name)

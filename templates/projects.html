@@ -5,8 +5,8 @@
 <img class="icon" src="/static/img/{{ item.icon }}" width="144" height="144" alt="">
 <div class="about">
   <div class="project-head">
-    <h{{ level }}><a href="{{ item.url }}">{{ item.name }}</a></h{{ level }}>
-    {% for link in item.links %}<span class="dot" aria-hidden="true">·</span><a class="button" href="{{ link.url }}" aria-label="{{ link.label }}: {{ item.name }}">{{ link.label }}</a>{% endfor %}
+    <h{{ level }}><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.name }}</a></h{{ level }}>
+    {% for link in item.links %}<span class="dot" aria-hidden="true">·</span><a class="button" href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.label }}: {{ item.name }}">{{ link.label }}</a>{% endfor %}
   </div>
   <p>{{ item.summary }}</p>
   <p class="tech"><strong>Built with:</strong> {{ item.tech }}</p>
