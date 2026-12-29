@@ -50,7 +50,7 @@
       "summary": "",
       "stack": "Java, Node.js, C#, MongoDB",
       "points": [
-        "Built a Python tool that reads insurance documents, saving users about 8 minutes on each one.",
+        "Built a C# tool that reads insurance documents, saving users about 8 minutes on each one.",
         "Built a new feature for internal teams and presented it to 150+ coworkers."
       ]
     },
