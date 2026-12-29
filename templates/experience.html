@@ -13,8 +13,8 @@
         <p class="company">{{ job.company }}</p>
       </div>
     </div>
-    <p>{{ job.summary }}</p>
-    {% if job.stack %}<p class="tech"><strong>Stack:</strong> {{ job.stack }}</p>{% endif %}
+    {% if job.summary %}<p>{{ job.summary }}</p>{% endif %}
+    {% if job.stack %}<p class="tech"><strong>Technologies:</strong> {{ job.stack }}</p>{% endif %}
     {% if job.points %}<ul>{% for point in job.points %}<li>{{ point }}</li>{% endfor %}</ul>{% endif %}
   </div>
 </article>

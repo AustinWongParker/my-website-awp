@@ -9,16 +9,11 @@
       "place": "Houston, TX",
       "start": "2024-06",
       "end": "2026-12",
-      "summary": "Python developer on Athena, the firm's trading and risk platform, for Equity Derivatives and Electronic Market Making.",
-      "stack": "Python, Linux, crontab and an internal job scheduler, Jenkins, Ansible, Splunk, Grafana",
+      "summary": "",
+      "stack": "Python, Linux, Jenkins, Grafana",
       "points": [
-        "Owned 300+ production batch jobs (crontab and an internal scheduler) feeding high-frequency trading; cut recovery time for failed jobs from 2+ hours to 20 minutes.",
-        "Built duplicate-trade detection that blocks 30–70 invalid trades a month, removing ~40 hours of manual cleanup monthly.",
-        "Added Python data-validation checks to the risk management platform that catch mismatched trade attributes, bringing incompatibilities to zero by Q4 2024.",
-        "Built Jenkins CI/CD pipelines with Ansible to deploy across 150+ Linux servers, saving ~2 hours per release and reducing failed deploys.",
-        "Automated a Python stress test that injects simulated transactions to verify capacity at peak volume, used for audit and compliance sign-off.",
-        "Primary on-call in the team rotation: resolved dozens of escalated production incidents by tracing CPU and memory spikes through Splunk, Grafana, and Linux logs.",
-        "Mentored four engineers on code review, system design, and AI-assisted development."
+        "Kept the automated systems behind the bank's high-speed trading running, cutting recovery from failures from 2+ hours to 20 minutes.",
+        "Used Python to replace manual work, including a check that blocks 30–70 invalid trades a month and saves about 40 hours of cleanup."
       ]
     },
     {
@@ -27,13 +22,11 @@
       "place": "Chicago, IL",
       "start": "2022-09",
       "end": "2024-06",
-      "summary": "Python developer on Athena for CreditTech, focused on infrastructure automation and security compliance.",
-      "stack": "Python, AWS (IAM, EC2, CloudWatch), Linux, SSH, TLS certificates, single sign-on (SSO)",
+      "summary": "",
+      "stack": "Python, AWS, Linux",
       "points": [
-        "Built a self-service Python migration tool, adopted by 14 teams, that moved 3,000+ scheduled jobs to single sign-on (SSO), reaching 100% compliance ahead of the quarter-end deadline.",
-        "Planned and executed the migration of 1,300+ jobs between data centers with Python tooling, with zero data loss and no downtime.",
-        "Automated bi-monthly credential rotation for 42+ production AWS accounts, preventing credential-expiry outages of up to 4 hours.",
-        "Built certificate-expiry alerting with a 2-week lead time, and rotated ciphers, SSH keys, and TLS certificates across 200+ servers."
+        "Built a Python tool, used by 14 teams, that moved 3,000+ automated jobs to a more secure login system ahead of the deadline.",
+        "Automated security upkeep for 42+ AWS cloud accounts, preventing outages of up to 4 hours."
       ]
     },
     {
@@ -42,9 +35,11 @@
       "place": "Chicago, IL",
       "start": "2022-02",
       "end": "2022-07",
-      "summary": "Full-stack engineer on RedShelf's digital textbook platform: Python and Django on the backend, Ember.js on the frontend.",
-      "stack": "Python, Django, Ember.js, JavaScript",
-      "points": []
+      "summary": "",
+      "stack": "Python, Django, JavaScript",
+      "points": [
+        "Worked on both sides of a digital textbook platform: the pages people see and the systems behind them."
+      ]
     },
     {
       "title": "Software Developer I",
@@ -52,11 +47,11 @@
       "place": "Saint Paul, MN",
       "start": "2020-06",
       "end": "2022-01",
-      "summary": "Associate developer building internal services and tools for insurance teams.",
-      "stack": "Node.js, Java, C#, MongoDB, REST APIs, Postman, JMeter, Kibana, Grafana, Rally",
+      "summary": "",
+      "stack": "Java, Node.js, C#, MongoDB",
       "points": [
-        "Built a link-and-launch feature across Node.js and Java services; demoed it to 150+ internal users and drove adoption across teams.",
-        "Wrote a Python parser for insurance premium documents, saving users about 8 minutes per document."
+        "Built a Python tool that reads insurance documents, saving users about 8 minutes on each one.",
+        "Built a new feature for internal teams and presented it to 150+ coworkers."
       ]
     },
     {
@@ -70,12 +65,10 @@
         "Honeywell",
         "Comtrol"
       ],
-      "summary": "Three internships across network monitoring, IoT, and industrial networking while at university.",
-      "stack": "Java, C++, C#, Python, Node.js, Selenium, SNMP, Modbus, EtherNet/IP",
+      "summary": "",
+      "stack": "Java, C++, C#, Python",
       "points": [
-        "HelpSystems: Java and C++ development on Intermapper, an SNMP network monitoring product, in an Agile/Scrum team using JIRA.",
-        "Honeywell: Node.js and Python on the LoRa network server for Smart Edge IoT devices, parsing sensor data.",
-        "Comtrol: C# and Selenium test automation for web interfaces, a Python script that generates sensor compatibility reports, and protocol testing of EtherNet/IP and Modbus industrial gateways."
+        "Completed three internships while at university, writing and testing software for computer networks and smart devices."
       ]
     }
   ],
