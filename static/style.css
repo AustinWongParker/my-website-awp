@@ -104,6 +104,8 @@ footer a:hover, footer a:focus-visible { color: #ffd25e; text-shadow: 0 0 8px #f
 }
 /* The portrait, the name and the bubbles stand out in front of the code */
 .home .photo { box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--line), 0 14px 34px #0000008c; transition: box-shadow .3s ease-out, transform .3s ease-out; }
+/* Room for the 7px ring, so its outer edge lines up with the bubbles */
+.home .photo { margin-left: 7px; }
 /* The portrait's gold ring glows and it grows 20% while the mouse is over the portrait itself */
 .home .photo:hover { transform: scale(1.2); }
 @media (prefers-reduced-motion: reduce) { .home .photo:hover { transform: none; } }
@@ -135,7 +137,6 @@ html, .home { overflow-x: clip; }
 .bubble {
   --pad-y: 1.4rem; --pad-x: 1.9rem;
   --slate-top: #edf1f3; --slate-bottom: #e2e8eb; --rim: #c3ced3;
-  max-width: 46rem;
   margin: 0 0 1.5rem;
   padding: var(--pad-y) var(--pad-x);
   overflow: hidden;
@@ -145,6 +146,7 @@ html, .home { overflow-x: clip; }
   box-shadow: inset 0 1px 0 #ffffff80, 0 12px 30px #00000038;
 }
 .bubble p { margin: 0; }
+.bubble ul { margin: 0; padding-left: 1.2rem; }
 /* Experience bubble: each job's dates and place on the left, title and company on the right */
 .bubble .job { padding: .7rem 0; border-top: 1px solid color-mix(in srgb, var(--rim) 70%, transparent); }
 .bubble .job:first-of-type { padding-top: 0; border-top: 0; }
