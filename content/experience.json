@@ -12,7 +12,7 @@
       "summary": "",
       "stack": "Python, Linux, Jenkins, Grafana",
       "points": [
-        "Kept the automated systems behind the bank's high-speed trading running, cutting recovery from failures from 2+ hours to 20 minutes.",
+        "Worked on the DevOps infrastructure team that managed 5 production environments, totaling over 100 servers that investment bankers and traders relied on for options trading in North America.",
         "Used Python to replace manual work, including a check that blocks 30–70 invalid trades a month and saves about 40 hours of cleanup."
       ]
     },
@@ -38,7 +38,7 @@
       "summary": "",
       "stack": "Python, Django, JavaScript",
       "points": [
-        "Worked on both sides of a digital textbook platform: the pages people see and the systems behind them."
+        "Worked on the frontend and backend of a digital textbook platform for university students and faculty (Python and JavaScript)."
       ]
     },
     {
